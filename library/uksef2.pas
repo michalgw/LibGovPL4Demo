@@ -201,6 +201,7 @@ function lgpKSeF2_TokensStatus(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PC
 function lgpKSeF2_TokensStatusRev2(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var ATokenStatusResponseRev2: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_TokensRevoke(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_TokensApprove(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_TokensLimits(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var ATokenLimitsResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
 function lgpKSeF2_TestdataSubject(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_TestdataSubjectRemove(AKSeFObject: LGP_OBJECT; ASubjectNip: LGP_PCHAR): LGP_EXCEPTION; stdcall;
@@ -240,7 +241,7 @@ function lgpKSeF2_PermissionsQueryAuthorizationsGrants(AKSeFObject: LGP_OBJECT; 
 function lgpKSeF2_PermissionsQueryEuEntitiesGrants(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; APageOffset: LGP_INT32; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
 function lgpKSeF2_CertificatesLimits(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
-function lgpKSeF2_CertificatesEnrollmentsData(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_CertificatesEnrollmentsData(AKSeFObject: LGP_OBJECT; AContextIdentifierType: LGP_INT32; AContextIdentifierValue: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_CertificatesEnrollments(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_CertificatesEnrollmentsStatus(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_CertificatesRetrieve(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
@@ -264,12 +265,22 @@ function lgpKSeF2_CollectiveIdentifiersInvoices(AKSeFObject: LGP_OBJECT; ACollec
 function lgpKSeF2_CollectiveIdentifiersInvoices2(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2_CollectiveIdentifiersKsef(AKSeFObject: LGP_OBJECT; AKsefNumber: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
+function lgpKSeF2_InternalIdsCreate(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_InternalIdsCreate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_InternalIdsUpdate(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_InternalIdsUpdate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_InternalIdsQuery(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+function lgpKSeF2_InternalIdsQuery2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+
 function lgpKSeF2VerifLinkSvc_BuildInvoiceVerificationUrl(ANip: LGP_PCHAR; AIssueDate: LGP_DOUBLE; AInvoiceHash: LGP_PCHAR; AGateType: LGP_INT32; var AGeneratedLink: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2VerifLinkSvc_BuildCertificateVerificationUrl(ASellerNip: LGP_PCHAR; AContextIdentifierType: LGP_INT32; AContextIdentifierValue: LGP_PCHAR; AInvoiceHash: LGP_PCHAR; ASigningCertificate: LGP_OBJECT; AGateType: LGP_INT32; Base64EncClass: LGP_PCHAR; var AGeneratedLink: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
 function lgpKSeF2Utils_IsKsefNumberValid(AKsefNumber: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2Utils_LoadInvoiceMetadataFromStream(AStream: LGP_OBJECT; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 function lgpKSeF2Utils_LoadInvoiceMetadataFromString(AData: LGP_PCHAR; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+function lgpKSeF2Utils_ComputeInternalIdChecksum(AInternalId: LGP_PCHAR; var ASuma: LGP_INT32): LGP_EXCEPTION; stdcall;
+function lgpKSeF2Utils_IsInternalIdValid(AInternalId: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+function lgpKSeF2Utils_CreateInternalId(ANip, AUnitNumber: LGP_PCHAR; var AIntId: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
 implementation
 
@@ -2738,6 +2749,22 @@ begin
   end;
 end;
 
+function lgpKSeF2_TokensLimits(AKSeFObject: LGP_OBJECT;
+  AAccessToken: LGP_PCHAR; var ATokenLimitsResponse: LGP_OBJECT
+  ): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  ATokenLimitsResponse := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    ATokenLimitsResponse := (TObject(AKSeFObject) as TlgKSeF2).
+      TokensLimits(AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
 function lgpKSeF2_TestdataSubject(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT
   ): LGP_EXCEPTION; stdcall;
 begin
@@ -3302,6 +3329,7 @@ begin
 end;
 
 function lgpKSeF2_CertificatesEnrollmentsData(AKSeFObject: LGP_OBJECT;
+  AContextIdentifierType: LGP_INT32; AContextIdentifierValue: LGP_PCHAR;
   AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 begin
   Result := nil;
@@ -3309,7 +3337,9 @@ begin
   try
     CheckObject(AKSeFObject, TlgKSeF2);
     AResponse := (TObject(AKSeFObject) as TlgKSeF2).
-      CertificatesEnrollmentsData(AAccessToken);
+      CertificatesEnrollmentsData(
+      TKSeF2CertificateContextIdentifierType(AContextIdentifierType),
+      AContextIdentifierValue, AAccessToken);
   except
     on E: Exception do
       Result := lgpCreateExceptioObject(E);
@@ -3637,6 +3667,96 @@ begin
   end;
 end;
 
+function lgpKSeF2_InternalIdsCreate(AKSeFObject: LGP_OBJECT;
+  ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    CheckObject(ARequest, TKSeF2CreateInternalIdRequest);
+    (TObject(AKSeFObject) as TlgKSeF2).InternalIdsCreate(
+      TKSeF2CreateInternalIdRequest(ARequest), AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2_InternalIdsCreate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR;
+  AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    (TObject(AKSeFObject) as TlgKSeF2).InternalIdsCreate(AId, AName, AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2_InternalIdsUpdate(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR;
+  ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    CheckObject(ARequest, TKSeF2UpdateInternalIdRequest);
+    (TObject(AKSeFObject) as TlgKSeF2).InternalIdsUpdate(AId,
+      TKSeF2UpdateInternalIdRequest(ARequest), AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2_InternalIdsUpdate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR;
+  AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    (TObject(AKSeFObject) as TlgKSeF2).InternalIdsUpdate(AId, AName, AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2_InternalIdsQuery(AKSeFObject: LGP_OBJECT;
+  ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32;
+  AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  AResponse := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    CheckObject(ARequest, TKSeF2QueryInternalIdsRequest);
+    AResponse := (TObject(AKSeFObject) as TlgKSeF2).InternalIdsQuery(
+      TKSeF2QueryInternalIdsRequest(ARequest), AContinuationToken, APageSize,
+      AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2_InternalIdsQuery2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR;
+  AName: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32;
+  AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  AResponse := nil;
+  try
+    CheckObject(AKSeFObject, TlgKSeF2);
+    AResponse := (TObject(AKSeFObject) as TlgKSeF2).InternalIdsQuery(AId, AName,
+      AContinuationToken, APageSize, AAccessToken);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
 function lgpKSeF2VerifLinkSvc_BuildInvoiceVerificationUrl(ANip: LGP_PCHAR;
   AIssueDate: LGP_DOUBLE; AInvoiceHash: LGP_PCHAR; AGateType: LGP_INT32;
   var AGeneratedLink: LGP_OBJECT): LGP_EXCEPTION; stdcall;
@@ -3718,6 +3838,53 @@ begin
   AMetadata := nil;
   try
     AMetadata := TlgKSeF2Utils.LoadInvoiceMetadataFromString(AData);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2Utils_ComputeInternalIdChecksum(AInternalId: LGP_PCHAR;
+  var ASuma: LGP_INT32): LGP_EXCEPTION; stdcall;
+begin
+  Result := nil;
+  try
+    ASuma := TlgKSeF2Utils.ComputeInternalIdChecksum(AInternalId);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2Utils_IsInternalIdValid(AInternalId: LGP_PCHAR;
+  var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+var
+  S: String = '';
+begin
+  Result := nil;
+  AWynik := 0;
+  AKomunikat := nil;
+  try
+    AWynik := Ord(TlgKSeF2Utils.IsInternalIdValid(AInternalId, S));
+    if S <> '' then
+      AKomunikat := TStringObject.Create(S);
+  except
+    on E: Exception do
+      Result := lgpCreateExceptioObject(E);
+  end;
+end;
+
+function lgpKSeF2Utils_CreateInternalId(ANip, AUnitNumber: LGP_PCHAR;
+  var AIntId: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+var
+  S: String;
+begin
+  Result := nil;
+  AIntId := nil;
+  try
+    S := TlgKSeF2Utils.CreateInternalId(ANip, AUnitNumber);
+    if S <> '' then
+      AIntId := TStringObject.Create(S);
   except
     on E: Exception do
       Result := lgpCreateExceptioObject(E);

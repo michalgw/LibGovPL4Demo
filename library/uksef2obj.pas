@@ -31,6 +31,7 @@ begin
       TKSeF2TokenInfo,
       TKSeF2AuthenticationInitResponse,
       TKSeF2StatusInfo,
+      TKSeF2AuthenticationMethodInfo,
       TKSeF2AuthenticationOperationStatusResponse,
       TKSeF2AuthenticationMethodCategoryRev2,
       TKSeF2AuthenticationMethodInfoRev2,
@@ -113,6 +114,7 @@ begin
       TKSeF2QueryTokensResponseRev2,
       TKSeF2TokenStatusResponse,
       TKSeF2TokenStatusResponseRev2,
+      TKSeF2TokenLimitsResponse,
       TKSeF2Subunit,
       TKSeF2SubunitArray,
       TKSeF2SubjectCreateRequest,
@@ -216,6 +218,7 @@ begin
       TKSeF2RevokeCertificateRequest,
       TKSeF2QueryCertificatesRequest,
       TKSeF2CertificateSubjectIdentifier,
+      TKSeF2CertificateContextIdentifier,
       TKSeF2CertificateListItem,
       TKSeF2CertificateListItemArray,
       TKSeF2QueryCertificatesResponse,
@@ -241,13 +244,20 @@ begin
       TKSeF2CollectiveIdentifiersQueryResponseItem,
       TKSeF2CollectiveIdentifiersQueryResponseItemArray,
       TKSeF2CollectiveIdentifiersQueryResponse,
+      TKSeF2CollectiveIdentifierInvoicesQueryRequest,
       TKSeF2CollectiveIdentifierInvoicesQueryResponseItemPayment,
       TKSeF2CollectiveIdentifierInvoicesQueryResponseItem,
       TKSeF2CollectiveIdentifierInvoicesQueryResponseItemArray,
       TKSeF2CollectiveIdentifierInvoicesQueryResponse,
       TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItem,
       TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItemArray,
-      TKSeF2CollectiveIdentifiersByKsefNumberQueryResponse]);
+      TKSeF2CollectiveIdentifiersByKsefNumberQueryResponse,
+      TKSeF2CreateInternalIdRequest,
+      TKSeF2UpdateInternalIdRequest,
+      TKSeF2QueryInternalIdsRequest,
+      TKSeF2InternalId,
+      TKSeF2InternalIdArray,
+      TKSeF2QueryInternalIdsResponse]);
   end;
 end;
 

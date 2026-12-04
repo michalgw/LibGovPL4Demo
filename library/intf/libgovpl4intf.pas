@@ -669,6 +669,7 @@ function lgpKSeF2_TokensStatus(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PC
 function lgpKSeF2_TokensStatusRev2(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var ATokenStatusResponseRev2: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_TokensRevoke(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_TokensApprove(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_TokensLimits(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var ATokenLimitsResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 
 function lgpKSeF2_TestdataSubject(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_TestdataSubjectRemove(AKSeFObject: LGP_OBJECT; ASubjectNip: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
@@ -708,7 +709,7 @@ function lgpKSeF2_PermissionsQueryAuthorizationsGrants(AKSeFObject: LGP_OBJECT; 
 function lgpKSeF2_PermissionsQueryEuEntitiesGrants(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; APageOffset: LGP_INT32; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 
 function lgpKSeF2_CertificatesLimits(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
-function lgpKSeF2_CertificatesEnrollmentsData(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_CertificatesEnrollmentsData(AKSeFObject: LGP_OBJECT; AContextIdentifierType: LGP_INT32; AContextIdentifierValue: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_CertificatesEnrollments(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_CertificatesEnrollmentsStatus(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_CertificatesRetrieve(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
@@ -732,6 +733,13 @@ function lgpKSeF2_CollectiveIdentifiersInvoices(AKSeFObject: LGP_OBJECT; ACollec
 function lgpKSeF2_CollectiveIdentifiersInvoices2(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_CollectiveIdentifiersKsef(AKSeFObject: LGP_OBJECT; AKsefNumber: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 
+function lgpKSeF2_InternalIdsCreate(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_InternalIdsCreate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_InternalIdsUpdate(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_InternalIdsUpdate2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_InternalIdsQuery(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2_InternalIdsQuery2(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+
 // KSeF 2.0 obiekty
 function lgpKSeF2_CreateKSeFClass(AClassName: LGP_PCHAR): LGP_OBJECT; stdcall; external LGP_LIBNAME;
 function lgpKSeF2_KSeFClassSetExt(AObject: LGP_OBJECT; AExtObj: LGP_POINTER): LGP_OBJECT; stdcall; external LGP_LIBNAME;
@@ -744,6 +752,9 @@ function lgpKSeF2VerifLinkSvc_BuildCertificateVerificationUrl(ASellerNip: LGP_PC
 function lgpKSeF2Utils_IsKsefNumberValid(AKsefNumber: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2Utils_LoadInvoiceMetadataFromStream(AStream: LGP_OBJECT; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF2Utils_LoadInvoiceMetadataFromString(AData: LGP_PCHAR; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2Utils_ComputeInternalIdChecksum(AInternalId: LGP_PCHAR; var ASuma: LGP_INT32): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2Utils_IsInternalIdValid(AInternalId: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
+function lgpKSeF2Utils_CreateInternalId(ANip, AUnitNumber: LGP_PCHAR; var AIntId: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 
 // Zgodnosc z poprzednia wersja biblioteki
 function edekInicjuj(AWinHandle: THandle; ATransport: LongWord; ARodzajSHA: LongWord): LongWord; stdcall; external LGP_LIBNAME;
@@ -1309,6 +1320,7 @@ var
   lgpKSeF2_TokensStatusRev2: function(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var ATokenStatusResponseRev2: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_TokensRevoke: function(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
   lgpKSeF2_TokensApprove: function(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_TokensLimits: function(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var ATokenLimitsResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
   lgpKSeF2_TestdataSubject: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_TestdataSubjectRemove: function(AKSeFObject: LGP_OBJECT; ASubjectNip: LGP_PCHAR): LGP_EXCEPTION; stdcall;
@@ -1348,7 +1360,7 @@ var
   lgpKSeF2_PermissionsQueryEuEntitiesGrants: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; APageOffset: LGP_INT32; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
   lgpKSeF2_CertificatesLimits: function(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
-  lgpKSeF2_CertificatesEnrollmentsData: function(AKSeFObject: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_CertificatesEnrollmentsData: function(AKSeFObject: LGP_OBJECT; AContextIdentifierType: LGP_INT32; AContextIdentifierValue: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_CertificatesEnrollments: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_CertificatesEnrollmentsStatus: function(AKSeFObject: LGP_OBJECT; AReferenceNumber: LGP_PCHAR; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_CertificatesRetrieve: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
@@ -1372,6 +1384,13 @@ var
   lgpKSeF2_CollectiveIdentifiersInvoices2: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2_CollectiveIdentifiersKsef: function(AKSeFObject: LGP_OBJECT; AKsefNumber: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
+  lgpKSeF2_InternalIdsCreate: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_InternalIdsCreate2: function(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_InternalIdsUpdate: function(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; ARequest: LGP_OBJECT; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_InternalIdsUpdate2: function(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AAccessToken: LGP_PCHAR): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_InternalIdsQuery: function(AKSeFObject: LGP_OBJECT; ARequest: LGP_OBJECT; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+  lgpKSeF2_InternalIdsQuery2: function(AKSeFObject: LGP_OBJECT; AId: LGP_PCHAR; AName: LGP_PCHAR; AContinuationToken: LGP_PCHAR; APageSize: LGP_INT32; AAccessToken: LGP_PCHAR; var AResponse: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+
   lgpKSeF2_CreateKSeFClass: function(AClassName: LGP_PCHAR): LGP_OBJECT; stdcall;
   lgpKSeF2_KSeFClassSetExt: function(AObject: LGP_OBJECT; AExtObj: LGP_POINTER): LGP_OBJECT; stdcall;
 
@@ -1381,6 +1400,9 @@ var
   lgpKSeF2Utils_IsKsefNumberValid: function(AKsefNumber: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2Utils_LoadInvoiceMetadataFromStream: function(AStream: LGP_OBJECT; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF2Utils_LoadInvoiceMetadataFromString: function(AData: LGP_PCHAR; var AMetadata: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+  lgpKSeF2Utils_ComputeInternalIdChecksum: function(AInternalId: LGP_PCHAR; var ASuma: LGP_INT32): LGP_EXCEPTION; stdcall;
+  lgpKSeF2Utils_IsInternalIdValid: function(AInternalId: LGP_PCHAR; var AWynik: LGP_INT32; var AKomunikat: LGP_OBJECT): LGP_EXCEPTION; stdcall;
+  lgpKSeF2Utils_CreateInternalId: function(ANip, AUnitNumber: LGP_PCHAR; var AIntId: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
   // Zgodnosc z poprzednia wersja biblioteki
   edekInicjuj: function(AWinHandle: THandle; ATransport: LongWord; ARodzajSHA: LongWord): LongWord; stdcall;
@@ -1971,6 +1993,7 @@ begin
     @lgpKSeF2_TokensStatusRev2 := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TokensStatusRev2');
     @lgpKSeF2_TokensRevoke := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TokensRevoke');
     @lgpKSeF2_TokensApprove := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TokensApprove');
+    @lgpKSeF2_TokensLimits := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TokensLimits');
 
     @lgpKSeF2_TestdataSubject := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TestdataSubject');
     @lgpKSeF2_TestdataSubjectRemove := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_TestdataSubjectRemove');
@@ -2037,12 +2060,22 @@ begin
     @lgpKSeF2_CollectiveIdentifiersInvoices2 := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_CollectiveIdentifiersInvoices2');
     @lgpKSeF2_CollectiveIdentifiersKsef := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_CollectiveIdentifiersKsef');
 
+    @lgpKSeF2_InternalIdsCreate := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsCreate');
+    @lgpKSeF2_InternalIdsCreate2 := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsCreate2');
+    @lgpKSeF2_InternalIdsUpdate := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsUpdate');
+    @lgpKSeF2_InternalIdsUpdate2 := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsUpdate2');
+    @lgpKSeF2_InternalIdsQuery := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsQuery');
+    @lgpKSeF2_InternalIdsQuery2 := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2_InternalIdsQuery2');
+
     @lgpKSeF2VerifLinkSvc_BuildInvoiceVerificationUrl := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2VerifLinkSvc_BuildInvoiceVerificationUrl');
     @lgpKSeF2VerifLinkSvc_BuildCertificateVerificationUrl := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2VerifLinkSvc_BuildCertificateVerificationUrl');
 
     @lgpKSeF2Utils_IsKsefNumberValid := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_IsKsefNumberValid');
     @lgpKSeF2Utils_LoadInvoiceMetadataFromStream := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_LoadInvoiceMetadataFromStream');
     @lgpKSeF2Utils_LoadInvoiceMetadataFromString := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_LoadInvoiceMetadataFromString');
+    @lgpKSeF2Utils_ComputeInternalIdChecksum := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_ComputeInternalIdChecksum');
+    @lgpKSeF2Utils_IsInternalIdValid := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_IsInternalIdValid');
+    @lgpKSeF2Utils_CreateInternalId := GetProcAddress(LibGovPl4Handle, 'lgpKSeF2Utils_CreateInternalId');
 
     // Zgodnosc z poprzednia wersja biblioteki
     @edekInicjuj := GetProcAddress(LibGovPl4Handle, 'edekInicjuj');

@@ -302,10 +302,27 @@ type
     property Details: UTF8String read GetDetails;
   end;
 
+  TKSeF2AuthenticationMethodCategory = (amcXadesSignature, amcNationalNode,
+    amcToken, amcOther);
+
+  { TKSeF2AuthenticationMethodInfo }
+
+  TKSeF2AuthenticationMethodInfo = class(TKSeF2Object)
+  private
+    function GetCategory: TKSeF2AuthenticationMethodCategory;
+    function GetCode: UTF8String;
+    function GetDisplayName: UTF8String;
+  published
+    property Category: TKSeF2AuthenticationMethodCategory read GetCategory;
+    property Code: UTF8String read GetCode;
+    property DisplayName: UTF8String read GetDisplayName;
+  end;
+
   { TKSeF2AuthenticationOperationStatusResponse }
 
   TKSeF2AuthenticationOperationStatusResponse = class(TKSeF2Response)
   private
+    FAuthenticationMethodInfo: TKSeF2AuthenticationMethodInfo;
     FStatus: TKSeF2StatusInfo;
     function GetAuthenticationMethod: UTF8String;
     function GetIsTokenRedeemed: Boolean;
@@ -321,6 +338,7 @@ type
     property StartDate: TDateTime read GetStartDate;
     property StartDateRaw: UTF8String read GetStartDateRaw;
     property AuthenticationMethod: UTF8String read GetAuthenticationMethod;
+    property AuthenticationMethodInfo: TKSeF2AuthenticationMethodInfo read FAuthenticationMethodInfo;
     property Status: TKSeF2StatusInfo read FStatus;
     property IsTokenRedeemed: Boolean read GetIsTokenRedeemed;
     property LastTokenRefreshDate: TDateTime read GetLastTokenRefreshDate;
@@ -409,22 +427,6 @@ type
     procedure LoadObject; override;
   published
     property AccessToken: TKSeF2TokenInfo read FAccessToken;
-  end;
-
-  TKSeF2AuthenticationMethodCategory = (amcXadesSignature, amcNationalNode,
-    amcToken, amcOther);
-
-  { TKSeF2AuthenticationMethodInfo }
-
-  TKSeF2AuthenticationMethodInfo = class(TKSeF2Object)
-  private
-    function GetCategory: TKSeF2AuthenticationMethodCategory;
-    function GetCode: UTF8String;
-    function GetDisplayName: UTF8String;
-  published
-    property Category: TKSeF2AuthenticationMethodCategory read GetCategory;
-    property Code: UTF8String read GetCode;
-    property DisplayName: UTF8String read GetDisplayName;
   end;
 
   { TKSeF2AuthenticationListItem }
@@ -1789,6 +1791,17 @@ type
     property Failure: TKSeF2TokenFailureRev2 read FFailure;
   end;
 
+  { TKSeF2TokenLimitsResponse }
+
+  TKSeF2TokenLimitsResponse = class(TKSeF2Response)
+  private
+    function GetLimit: Integer;
+    function GetRemaining: Integer;
+  published
+    property Remaining: Integer read GetRemaining;
+    property Limit: Integer read GetLimit;
+  end;
+
   { TKSeF2Subunit }
 
   TKSeF2Subunit = class(TKSeF2Object)
@@ -2142,12 +2155,12 @@ type
   TKSeF2IndirectPermissionsTargetIdentifier = class(TKSeF2Object)
   private
     function GetType: TKSeF2IndirectPermissionsTargetIdentifierType;
-    function GetValue: String;
+    function GetValue: UTF8String;
     procedure SetType(AValue: TKSeF2IndirectPermissionsTargetIdentifierType);
-    procedure SetValue(AValue: String);
+    procedure SetValue(AValue: UTF8String);
   published
     property Type_: TKSeF2IndirectPermissionsTargetIdentifierType read GetType write SetType;
-    property Value: String read GetValue write SetValue;
+    property Value: UTF8String read GetValue write SetValue;
   end;
 
   TKSeF2IndirectPermissionType = (iptInvoiceRead, iptInvoiceWrite, iptCollectiveIdentifierManage);
@@ -2927,12 +2940,12 @@ type
   TKSeF2EntityRolesParentEntityIdentifier = class(TKSeF2Object)
   private
     function GetType: TKSeF2EntityRolesParentEntityIdentifierType;
-    function GetValue: String;
+    function GetValue: UTF8String;
     procedure SetType(AValue: TKSeF2EntityRolesParentEntityIdentifierType);
-    procedure SetValue(AValue: String);
+    procedure SetValue(AValue: UTF8String);
   published
     property Type_: TKSeF2EntityRolesParentEntityIdentifierType read GetType write SetType;
-    property Value: String read GetValue write SetValue;
+    property Value: UTF8String read GetValue write SetValue;
   end;
 
   TKSeF2EntityRoleType = (erCourtBailiff, erEnforcementAuthority,
@@ -3376,6 +3389,9 @@ type
     property Certificate: TKSeF2CertificateLimit read FCertificate;
   end;
 
+  TKSeF2CertificateContextIdentifierType = (ccitNone, ccitNip, ccitInternalId,
+    ccitPeppolId);
+
   { TKSeF2CertificateEnrollmentDataResponse }
 
   TKSeF2CertificateEnrollmentDataResponse = class(TKSeF2Response)
@@ -3383,6 +3399,7 @@ type
     function GetCommonName: UTF8String;
     function GetCountryName: UTF8String;
     function GetGivenName: UTF8String;
+    function GetOrganizationalUnitName: UTF8String;
     function GetOrganizationIdentifier: UTF8String;
     function GetOrganizationName: UTF8String;
     function GetSerialNumber: UTF8String;
@@ -3397,6 +3414,7 @@ type
     property UniqueIdentifier: UTF8String read GetUniqueIdentifier;
     property OrganizationName: UTF8String read GetOrganizationName;
     property OrganizationIdentifier: UTF8String read GetOrganizationIdentifier;
+    property OrganizationalUnitName: UTF8String read GetOrganizationalUnitName;
   end;
 
   TKSeF2KsefCertificateType = (kcUnspecified, kcAuthentication, kcOffline);
@@ -3516,6 +3534,8 @@ type
   TKSeF2QueryCertificatesRequest = class(TKSeF2Request)
   private
     function GetCertificateSerialNumber: UTF8String;
+    function GetContextIdentifierType: TKSeF2CertificateContextIdentifierType;
+    function GetContextIdentifierValue: UTF8String;
     function GetExpiresAfter: TDateTime;
     function GetName: UTF8String;
     function GetStatus: TKSeF2CertificateListItemStatus;
@@ -3531,6 +3551,8 @@ type
     property Type_: TKSeF2KsefCertificateType read GetType write SetType;
     property Status: TKSeF2CertificateListItemStatus read GetStatus write SetStatus;
     property ExpiresAfter: TDateTime read GetExpiresAfter write SetExpiresAfter;
+    property ContextIdentifierType: TKSeF2CertificateContextIdentifierType read GetContextIdentifierType;
+    property ContextIdentifierValue: UTF8String read GetContextIdentifierValue;
   end;
 
   TKSeF2CertificateSubjectIdentifierType = (csiNip, csiPesel, csiFingerprint);
@@ -3540,16 +3562,28 @@ type
   TKSeF2CertificateSubjectIdentifier = class(TKSeF2Object)
   private
     function GetType: TKSeF2CertificateSubjectIdentifierType;
-    function GetValue: String;
+    function GetValue: UTF8String;
   published
     property Type_: TKSeF2CertificateSubjectIdentifierType read GetType;
-    property Value: String read GetValue;
+    property Value: UTF8String read GetValue;
+  end;
+
+  { TKSeF2CertificateContextIdentifier }
+
+  TKSeF2CertificateContextIdentifier = class(TKSeF2Object)
+  private
+    function GetType: TKSeF2CertificateContextIdentifierType;
+    function GetValue: UTF8String;
+  published
+    property Type_: TKSeF2CertificateContextIdentifierType read GetType;
+    property Value: UTF8String read GetValue;
   end;
 
   { TKSeF2CertificateListItem }
 
   TKSeF2CertificateListItem = class(TKSeF2Object)
   private
+    FContextIdentifier: TKSeF2CertificateContextIdentifier;
     FSubjectIdentifier: TKSeF2CertificateSubjectIdentifier;
     function GetCertificateSerialNumber: UTF8String;
     function GetCommonName: UTF8String;
@@ -3581,6 +3615,7 @@ type
     property LastUseDateRaw: UTF8String read GetLastUseDateRaw;
     property RequestDate: TDateTime read GetRequestDate;
     property RequestDateRaw: UTF8String read GetRequestDateRaw;
+    property ContextIdentifier: TKSeF2CertificateContextIdentifier read FContextIdentifier;
   end;
 
   { TKSeF2CertificateListItemArray }
@@ -3994,6 +4029,79 @@ type
     property CollectiveIdentifiers: TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItemArray read FCollectiveIdentifiers;
   end;
 
+  { TKSeF2CreateInternalIdRequest }
+
+  TKSeF2CreateInternalIdRequest = class(TKSeF2Request)
+  private
+    function GetId: UTF8String;
+    function GetName: UTF8String;
+    procedure SetId(AValue: UTF8String);
+    procedure SetName(AValue: UTF8String);
+  published
+    property Id: UTF8String read GetId write SetId;
+    property Name: UTF8String read GetName write SetName;
+  end;
+
+  { TKSeF2UpdateInternalIdRequest }
+
+  TKSeF2UpdateInternalIdRequest = class(TKSeF2Request)
+  private
+    function GetName: UTF8String;
+    procedure SetName(AValue: UTF8String);
+  published
+    property Name: UTF8String read GetName write SetName;
+  end;
+
+  { TKSeF2QueryInternalIdsRequest }
+
+  TKSeF2QueryInternalIdsRequest = class(TKSeF2Request)
+  private
+    function GetId: UTF8String;
+    function GetName: UTF8String;
+    procedure SetId(AValue: UTF8String);
+    procedure SetName(AValue: UTF8String);
+  published
+    property Id: UTF8String read GetId write SetId;
+    property Name: UTF8String read GetName write SetName;
+  end;
+
+  { TKSeF2InternalId }
+
+  TKSeF2InternalId = class(TKSeF2Object)
+  private
+    function GetDateCreated: TDateTime;
+    function GetDateCreatedRaw: UTF8String;
+    function GetId: UTF8String;
+    function GetName: UTF8String;
+  published
+    property Id: UTF8String read GetId;
+    property Name: UTF8String read GetName;
+    property DateCreated: TDateTime read GetDateCreated;
+    property DateCreatedRaw: UTF8String read GetDateCreatedRaw;
+  end;
+
+  { TKSeF2InternalIdArray }
+
+  TKSeF2InternalIdArray = class(TKSeF2Array)
+  protected
+    function GetItem(AIndex: Integer): TKSeF2InternalId;
+  public
+    property Items[AIndex: Integer]: TKSeF2InternalId read GetItem; default;
+  end;
+
+  { TKSeF2QueryInternalIdsResponse }
+
+  TKSeF2QueryInternalIdsResponse = class(TKSeF2Response)
+  private
+    FInternalIds: TKSeF2InternalIdArray;
+    function GetContinuationToken: UTF8String;
+  protected
+    procedure LoadObject; override;
+  published
+    property InternalIds: TKSeF2InternalIdArray read FInternalIds;
+    property ContinuationToken: UTF8String read GetContinuationToken;
+  end;
+
 procedure lgoRegister;
 
 implementation
@@ -4008,12 +4116,19 @@ begin
     TKSeF2TokenInfo,
     TKSeF2AuthenticationInitResponse,
     TKSeF2StatusInfo,
+    TKSeF2AuthenticationMethodInfo,
     TKSeF2AuthenticationOperationStatusResponse,
+    TKSeF2AuthenticationMethodCategoryRev2,
+    TKSeF2AuthenticationMethodInfoRev2,
+    TKSeF2AuthenticationOperationStatusResponseRev2,
     TKSeF2AuthenticationTokensResponse,
     TKSeF2AuthenticationTokenRefreshResponse,
     TKSeF2AuthenticationListItem,
     TKSeF2AuthenticationList,
     TKSeF2AuthenticationListResponse,
+    TKSeF2AuthenticationListItemRev2,
+    TKSeF2AuthenticationListRev2,
+    TKSeF2AuthenticationListResponseRev2,
     TKSeF2PublicKeyCertificate,
     TKSeF2PublicKeyCertificateArray,
     TKSeF2PublicKeyCertificateResponse,
@@ -4065,12 +4180,26 @@ begin
     TKSeF2InvoiceExportStatusResponse,
     TKSeF2GenerateTokenRequest,
     TKSeF2GenerateTokenResponse,
+    TKSeF2GenerateTokenRequestRev2,
     TKSeF2TokenAuthorIdentifierTypeIdentifier,
     TKSeF2TokenContextIdentifierTypeIdentifier,
     TKSeF2QueryTokensResponseItem,
     TKSeF2QueryTokensResponseArray,
     TKSeF2QueryTokensResponse,
+    TKSeF2TokenAuthorIdentifierTypeCodeRev2IdentifierType,
+    TKSeF2TokenAuthorIdentifierTypeCodeRev2Identifier,
+    TKSeF2TokenContextIdentifierTypeCodeRev2IdentifierType,
+    TKSeF2TokenContextIdentifierTypeCodeRev2Identifier,
+    TKSeF2TokenPermissionRev2,
+    TKSeF2TokenPermissionRev2Array,
+    TKSeF2TokenStatusRev2,
+    TKSeF2TokenFailureRev2,
+    TKSeF2QueryTokensResponseItemRev2,
+    TKSeF2QueryTokensResponseArrayRev2,
+    TKSeF2QueryTokensResponseRev2,
     TKSeF2TokenStatusResponse,
+    TKSeF2TokenStatusResponseRev2,
+    TKSeF2TokenLimitsResponse,
     TKSeF2Subunit,
     TKSeF2SubunitArray,
     TKSeF2SubjectCreateRequest,
@@ -4174,11 +4303,14 @@ begin
     TKSeF2RevokeCertificateRequest,
     TKSeF2QueryCertificatesRequest,
     TKSeF2CertificateSubjectIdentifier,
+    TKSeF2CertificateContextIdentifier,
     TKSeF2CertificateListItem,
     TKSeF2CertificateListItemArray,
     TKSeF2QueryCertificatesResponse,
     TKSeF2OnlineSessionEffectiveContextLimits,
     TKSeF2BatchSessionEffectiveContextLimits,
+    TKSeF2CollectiveIdentifierEffectiveContextLimits,
+    TKSeF2TokensEffectiveContextLimits,
     TKSeF2EffectiveContextLimits,
     TKSeF2EnrollmentEffectiveSubjectLimits,
     TKSeF2CertificateEffectiveSubjectLimits,
@@ -4204,7 +4336,13 @@ begin
     TKSeF2CollectiveIdentifierInvoicesQueryResponse,
     TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItem,
     TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItemArray,
-    TKSeF2CollectiveIdentifiersByKsefNumberQueryResponse
+    TKSeF2CollectiveIdentifiersByKsefNumberQueryResponse,
+    TKSeF2CreateInternalIdRequest,
+    TKSeF2UpdateInternalIdRequest,
+    TKSeF2QueryInternalIdsRequest,
+    TKSeF2InternalId,
+    TKSeF2InternalIdArray,
+    TKSeF2QueryInternalIdsResponse
     ]);
   lgoRegisterExceptionClass(EKSeF2ExceptionResponseBase);
   lgoRegisterExceptionClass(EKSeF2ExceptionResponse);
@@ -4708,6 +4846,9 @@ begin
   O := GetObjectProp('Status');
   if O <> nil then
     FStatus := TKSeF2StatusInfo.Create(Self, O);
+  O := GetObjectProp('AuthenticationMethodInfo');
+  if O <> nil then
+    FAuthenticationMethodInfo := TKSeF2AuthenticationMethodInfo.Create(Self, O);
 end;
 
 { TKSeF2AuthenticationMethodCategoryRev2 }
@@ -7139,6 +7280,18 @@ begin
     FFailure := TKSeF2TokenFailureRev2.Create(Self, O);
 end;
 
+{ TKSeF2TokenLimitsResponse }
+
+function TKSeF2TokenLimitsResponse.GetLimit: Integer;
+begin
+  Result := GetIntegerProp('Limit');
+end;
+
+function TKSeF2TokenLimitsResponse.GetRemaining: Integer;
+begin
+  Result := GetIntegerProp('Remaining');
+end;
+
 { TKSeF2Subunit }
 
 function TKSeF2Subunit.GetDescription: UTF8String;
@@ -7819,7 +7972,7 @@ begin
   Result := TKSeF2IndirectPermissionsTargetIdentifierType(GetIntegerProp('Type'));
 end;
 
-function TKSeF2IndirectPermissionsTargetIdentifier.GetValue: String;
+function TKSeF2IndirectPermissionsTargetIdentifier.GetValue: UTF8String;
 begin
   Result := GetStringProp('Value');
 end;
@@ -7830,7 +7983,8 @@ begin
   SetIntegerProp('Type', Ord(AValue));
 end;
 
-procedure TKSeF2IndirectPermissionsTargetIdentifier.SetValue(AValue: String);
+procedure TKSeF2IndirectPermissionsTargetIdentifier.SetValue(AValue: UTF8String
+  );
 begin
   SetStringProp('Value', AValue);
 end;
@@ -9233,7 +9387,7 @@ begin
   Result := TKSeF2EntityRolesParentEntityIdentifierType(GetIntegerProp('Type'));
 end;
 
-function TKSeF2EntityRolesParentEntityIdentifier.GetValue: String;
+function TKSeF2EntityRolesParentEntityIdentifier.GetValue: UTF8String;
 begin
   Result := GetStringProp('Value');
 end;
@@ -9244,7 +9398,7 @@ begin
   SetIntegerProp('Type', Ord(AValue));
 end;
 
-procedure TKSeF2EntityRolesParentEntityIdentifier.SetValue(AValue: String);
+procedure TKSeF2EntityRolesParentEntityIdentifier.SetValue(AValue: UTF8String);
 begin
   SetStringProp('Value', AValue);
 end;
@@ -9909,6 +10063,11 @@ begin
   Result := GetStringProp('GivenName');
 end;
 
+function TKSeF2CertificateEnrollmentDataResponse.GetOrganizationalUnitName: UTF8String;
+begin
+  Result := GetStringProp('OrganizationalUnitName');
+end;
+
 function TKSeF2CertificateEnrollmentDataResponse.GetOrganizationIdentifier: UTF8String;
 begin
   Result := GetStringProp('OrganizationIdentifier');
@@ -10096,6 +10255,16 @@ begin
   Result := GetStringProp('CertificateSerialNumber');
 end;
 
+function TKSeF2QueryCertificatesRequest.GetContextIdentifierType: TKSeF2CertificateContextIdentifierType;
+begin
+  Result := TKSeF2CertificateContextIdentifierType(GetIntegerProp('ContextIdentifierType'));
+end;
+
+function TKSeF2QueryCertificatesRequest.GetContextIdentifierValue: UTF8String;
+begin
+  Result := GetStringProp('ContextIdentifierValue');
+end;
+
 function TKSeF2QueryCertificatesRequest.GetExpiresAfter: TDateTime;
 begin
   Result := GetDoubleProp('ExpiresAfter');
@@ -10151,7 +10320,19 @@ begin
   Result := TKSeF2CertificateSubjectIdentifierType(GetIntegerProp('Type'));
 end;
 
-function TKSeF2CertificateSubjectIdentifier.GetValue: String;
+function TKSeF2CertificateSubjectIdentifier.GetValue: UTF8String;
+begin
+  Result := GetStringProp('Value');
+end;
+
+{ TKSeF2CertificateContextIdentifier }
+
+function TKSeF2CertificateContextIdentifier.GetType: TKSeF2CertificateContextIdentifierType;
+begin
+  Result := TKSeF2CertificateContextIdentifierType(GetIntegerProp('Type'));
+end;
+
+function TKSeF2CertificateContextIdentifier.GetValue: UTF8String;
 begin
   Result := GetStringProp('Value');
 end;
@@ -10231,6 +10412,9 @@ begin
   O := GetObjectProp('SubjectIdentifier');
   if O <> nil then
     FSubjectIdentifier := TKSeF2CertificateSubjectIdentifier.Create(Self, O);
+  O := GetObjectProp('ContextIdentifier');
+  if O <> nil then
+    FContextIdentifier := TKSeF2CertificateContextIdentifier.Create(Self, O);
 end;
 
 { TKSeF2CertificateListItemArray }
@@ -10806,6 +10990,108 @@ begin
   O := GetObjectProp('CollectiveIdentifiers');
   if O <> nil then
     FCollectiveIdentifiers := TKSeF2CollectiveIdentifiersByKsefNumberQueryResponseItemArray.Create(Self, O);
+end;
+
+{ TKSeF2CreateInternalIdRequest }
+
+function TKSeF2CreateInternalIdRequest.GetId: UTF8String;
+begin
+  Result := GetStringProp('Id');
+end;
+
+function TKSeF2CreateInternalIdRequest.GetName: UTF8String;
+begin
+  Result := GetStringProp('Name');
+end;
+
+procedure TKSeF2CreateInternalIdRequest.SetId(AValue: UTF8String);
+begin
+  SetStringProp('Id', AValue);
+end;
+
+procedure TKSeF2CreateInternalIdRequest.SetName(AValue: UTF8String);
+begin
+  SetStringProp('Name', AValue);
+end;
+
+{ TKSeF2UpdateInternalIdRequest }
+
+function TKSeF2UpdateInternalIdRequest.GetName: UTF8String;
+begin
+  Result := GetStringProp('Name');
+end;
+
+procedure TKSeF2UpdateInternalIdRequest.SetName(AValue: UTF8String);
+begin
+  SetStringProp('Name', AValue);
+end;
+
+{ TKSeF2QueryInternalIdsRequest }
+
+function TKSeF2QueryInternalIdsRequest.GetId: UTF8String;
+begin
+  Result := GetStringProp('Id');
+end;
+
+function TKSeF2QueryInternalIdsRequest.GetName: UTF8String;
+begin
+  Result := GetStringProp('Name');
+end;
+
+procedure TKSeF2QueryInternalIdsRequest.SetId(AValue: UTF8String);
+begin
+  SetStringProp('Id', AValue);
+end;
+
+procedure TKSeF2QueryInternalIdsRequest.SetName(AValue: UTF8String);
+begin
+  SetStringProp('Name', AValue);
+end;
+
+{ TKSeF2InternalId }
+
+function TKSeF2InternalId.GetDateCreated: TDateTime;
+begin
+  Result := GetDoubleProp('DateCreated');
+end;
+
+function TKSeF2InternalId.GetDateCreatedRaw: UTF8String;
+begin
+  Result := GetStringProp('DateCreatedRaw');
+end;
+
+function TKSeF2InternalId.GetId: UTF8String;
+begin
+  Result := GetStringProp('Id');
+end;
+
+function TKSeF2InternalId.GetName: UTF8String;
+begin
+  Result := GetStringProp('Name');
+end;
+
+{ TKSeF2InternalIdArray }
+
+function TKSeF2InternalIdArray.GetItem(AIndex: Integer): TKSeF2InternalId;
+begin
+  Result := TKSeF2InternalId(inherited GetItem(AIndex));
+end;
+
+{ TKSeF2QueryInternalIdsResponse }
+
+function TKSeF2QueryInternalIdsResponse.GetContinuationToken: UTF8String;
+begin
+  Result := GetStringProp('ContinuationToken');
+end;
+
+procedure TKSeF2QueryInternalIdsResponse.LoadObject;
+var
+  O: LGP_OBJECT;
+begin
+  inherited LoadObject;
+  O := GetObjectProp('InternalIds');
+  if O <> nil then
+    FInternalIds := TKSeF2InternalIdArray.Create(Self, O);
 end;
 
 initialization

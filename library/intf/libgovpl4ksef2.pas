@@ -250,6 +250,7 @@ type
     function TokensStatusRev2(AReferenceNumber: UTF8String; AAccessToken: UTF8String = ''): TKSeF2TokenStatusResponseRev2;
     procedure TokensRevoke(AReferenceNumber: UTF8String; AAccessToken: UTF8String = '');
     procedure TokensApprove(AReferenceNumber: UTF8String; AAccessToken: UTF8String = '');
+    function TokensLimits(AAccessToken: String = ''): TKSeF2TokenLimitsResponse;
 
     procedure TestdataSubject(ARequest: TKSeF2SubjectCreateRequest);
     procedure TestdataSubjectRemove(const ASubjectNip: UTF8String);
@@ -289,7 +290,7 @@ type
     function PermissionsQueryEuEntitiesGrants(ARequest: TKSeF2EuEntityPermissionsQueryRequest; APageOffset: Integer = 0; APageSize: Integer = 0; AAccessToken: UTF8String = ''): TKSeF2QueryEuEntityPermissionsResponse;
 
     function CertificatesLimits(AAccessToken: UTF8String = ''): TKSeF2CertificateLimitsResponse;
-    function CertificatesEnrollmentsData(AAccessToken: UTF8String = ''): TKSeF2CertificateEnrollmentDataResponse;
+    function CertificatesEnrollmentsData(AContextIdentifierType: TKSeF2CertificateContextIdentifierType = ccitNone; AContextIdentifierValue: UTF8String = ''; AAccessToken: UTF8String = ''): TKSeF2CertificateEnrollmentDataResponse;
     function CertificatesEnrollments(ARequest: TKSeF2EnrollCertificateRequest; AAccessToken: UTF8String = ''): TKSeF2EnrollCertificateResponse;
     function CertificatesEnrollmentsStatus(AReferenceNumber: UTF8String; AAccessToken: UTF8String = ''): TKSeF2CertificateEnrollmentStatusResponse;
     function CertificatesRetrieve(ARequest: TKSeF2RetrieveCertificatesRequest; AAccessToken: UTF8String = ''): TKSeF2RetrieveCertificatesResponse; overload;
@@ -320,6 +321,13 @@ type
       AContinuationToken: UTF8String = ''; APageSize: Integer = 0; AAccessToken: UTF8String = ''): TKSeF2CollectiveIdentifierInvoicesQueryResponse; overload;
     function CollectiveIdentifiersKsef(AKsefNumber: UTF8String; AContinuationToken: UTF8String = '';
       APageSize: Integer = 0; AAccessToken: UTF8String = ''): TKSeF2CollectiveIdentifiersByKsefNumberQueryResponse;
+
+    procedure InternalIdsCreate(ARequest: TKSeF2CreateInternalIdRequest; AAccessToken: UTF8String = ''); overload;
+    procedure InternalIdsCreate(AId: UTF8String; AName: UTF8String; AAccessToken: UTF8String = ''); overload;
+    procedure InternalIdsUpdate(AId: UTF8String; ARequest: TKSeF2UpdateInternalIdRequest; AAccessToken: UTF8String = ''); overload;
+    procedure InternalIdsUpdate(AId: UTF8String; AName: UTF8String; AAccessToken: UTF8String = ''); overload;
+    function InternalIdsQuery(ARequest: TKSeF2QueryInternalIdsRequest; AContinuationToken: UTF8String = ''; APageSize: Integer = 0; AAccessToken: UTF8String = ''): TKSeF2QueryInternalIdsResponse; overload;
+    function InternalIdsQuery(AId: UTF8String = ''; AName: UTF8String = ''; AContinuationToken: UTF8String = ''; APageSize: Integer = 0; AAccessToken: UTF8String = ''): TKSeF2QueryInternalIdsResponse; overload;
 
     { Klasa sterownika szyfrowania RSA }
     property RSAPublicKeyClass: UTF8String read GetRSAPublicKeyClass write SetRSAPublicKeyClass;
@@ -395,11 +403,15 @@ type
     property OnRefreshToken: TNotifyEvent read FOnRefreshToken write SetOnRefreshToken;
   end;
 
-  { TlgKSeF2Utils }
+  { TlgoKSeF2Utils }
 
   TlgoKSeF2Utils = class
   public
     class function IsKsefNumberValid(AKsefNumber: UTF8String; out AKomunikat: UTF8String): Boolean;
+
+    class function ComputeInternalIdChecksum(AInternalId: UTF8String): Integer;
+    class function IsInternalIdValid(AInternalId: UTF8String; out AKomunikat: UTF8String): Boolean;
+    class function CreateInternalId(ANip, AUnitNumber: UTF8String): UTF8String;
 
     class function LoadInvoiceMetadataFromStream(AStream: TStream): TKSeF2QueryInvoicesMetadataResponse;
     class function LoadInvoiceMetadataFromString(AData: UTF8String): TKSeF2QueryInvoicesMetadataResponse;
@@ -2061,6 +2073,19 @@ begin
     LGP_PCHAR(AAccessToken)));
 end;
 
+function TlgoKSeF2.TokensLimits(AAccessToken: String
+  ): TKSeF2TokenLimitsResponse;
+var
+  O: LGP_OBJECT;
+begin
+  O := nil;
+  lgoCheckResult(lgpKSeF2_TokensLimits(ExtObject, LGP_PCHAR(AAccessToken), O));
+  if O <> nil then
+    Result := TKSeF2TokenLimitsResponse.Create(nil, O)
+  else
+    Result := nil;
+end;
+
 procedure TlgoKSeF2.TestdataSubject(ARequest: TKSeF2SubjectCreateRequest);
 begin
   lgoCheckResult(lgpKSeF2_TestdataSubject(ExtObject, ARequest.ExtObject));
@@ -2488,14 +2513,17 @@ begin
     Result := nil;
 end;
 
-function TlgoKSeF2.CertificatesEnrollmentsData(AAccessToken: UTF8String
+function TlgoKSeF2.CertificatesEnrollmentsData(
+  AContextIdentifierType: TKSeF2CertificateContextIdentifierType;
+  AContextIdentifierValue: UTF8String; AAccessToken: UTF8String
   ): TKSeF2CertificateEnrollmentDataResponse;
 var
   O: LGP_OBJECT;
 begin
   O := nil;
-  lgoCheckResult(lgpKSeF2_CertificatesEnrollmentsData(ExtObject, LGP_PCHAR(AAccessToken),
-    O));
+  lgoCheckResult(lgpKSeF2_CertificatesEnrollmentsData(ExtObject,
+    Ord(AContextIdentifierType), LGP_PCHAR(AContextIdentifierValue),
+    LGP_PCHAR(AAccessToken), O));
   if O <> nil then
     Result := TKSeF2CertificateEnrollmentDataResponse.Create(nil, O)
   else
@@ -2784,6 +2812,65 @@ begin
     Result := nil;
 end;
 
+procedure TlgoKSeF2.InternalIdsCreate(ARequest: TKSeF2CreateInternalIdRequest;
+  AAccessToken: UTF8String);
+begin
+  lgoCheckResult(lgpKSeF2_InternalIdsCreate(ExtObject, ARequest.ExtObject,
+    LGP_PCHAR(AAccessToken)));
+end;
+
+procedure TlgoKSeF2.InternalIdsCreate(AId: UTF8String; AName: UTF8String;
+  AAccessToken: UTF8String);
+begin
+  lgoCheckResult(lgpKSeF2_InternalIdsCreate2(ExtObject, LGP_PCHAR(AId),
+    LGP_PCHAR(AName), LGP_PCHAR(AAccessToken)));
+end;
+
+procedure TlgoKSeF2.InternalIdsUpdate(AId: UTF8String;
+  ARequest: TKSeF2UpdateInternalIdRequest; AAccessToken: UTF8String);
+begin
+  lgoCheckResult(lgpKSeF2_InternalIdsUpdate(ExtObject, LGP_PCHAR(AId),
+    ARequest.ExtObject, LGP_PCHAR(AAccessToken)));
+end;
+
+procedure TlgoKSeF2.InternalIdsUpdate(AId: UTF8String; AName: UTF8String;
+  AAccessToken: UTF8String);
+begin
+  lgoCheckResult(lgpKSeF2_InternalIdsUpdate2(ExtObject, LGP_PCHAR(AId),
+    LGP_PCHAR(AName), LGP_PCHAR(AAccessToken)));
+end;
+
+function TlgoKSeF2.InternalIdsQuery(ARequest: TKSeF2QueryInternalIdsRequest;
+  AContinuationToken: UTF8String; APageSize: Integer; AAccessToken: UTF8String
+  ): TKSeF2QueryInternalIdsResponse;
+var
+  O: LGP_OBJECT;
+begin
+  O := nil;
+  lgoCheckResult(lgpKSeF2_InternalIdsQuery(ExtObject, ARequest.ExtObject,
+    LGP_PCHAR(AContinuationToken), APageSize, LGP_PCHAR(AAccessToken), O));
+  if O <> nil then
+    Result := TKSeF2QueryInternalIdsResponse.Create(nil, O)
+  else
+    Result := nil;
+end;
+
+function TlgoKSeF2.InternalIdsQuery(AId: UTF8String; AName: UTF8String;
+  AContinuationToken: UTF8String; APageSize: Integer; AAccessToken: UTF8String
+  ): TKSeF2QueryInternalIdsResponse;
+var
+  O: LGP_OBJECT;
+begin
+  O := nil;
+  lgoCheckResult(lgpKSeF2_InternalIdsQuery2(ExtObject, LGP_PCHAR(AId),
+    LGP_PCHAR(AName), LGP_PCHAR(AContinuationToken), APageSize,
+    LGP_PCHAR(AAccessToken), O));
+  if O <> nil then
+    Result := TKSeF2QueryInternalIdsResponse.Create(nil, O)
+  else
+    Result := nil;
+end;
+
 { TlgKSeF2Utils }
 
 class function TlgoKSeF2Utils.IsKsefNumberValid(AKsefNumber: UTF8String; out
@@ -2797,6 +2884,38 @@ begin
   lgoCheckResult(lgpKSeF2Utils_IsKsefNumberValid(LGP_PCHAR(AKsefNumber), R, O));
   Result := R <> 0;
   AKomunikat := lgoGetString(O);
+end;
+
+class function TlgoKSeF2Utils.ComputeInternalIdChecksum(AInternalId: UTF8String
+  ): Integer;
+begin
+  Result := 0;
+  lgoCheckResult(lgpKSeF2Utils_ComputeInternalIdChecksum(LGP_PCHAR(AInternalId),
+    Result));
+end;
+
+class function TlgoKSeF2Utils.IsInternalIdValid(AInternalId: UTF8String; out
+  AKomunikat: UTF8String): Boolean;
+var
+  O: LGP_OBJECT;
+  R: LGP_INT32;
+begin
+  O := nil;
+  R := 0;
+  lgoCheckResult(lgpKSeF2Utils_IsInternalIdValid(LGP_PCHAR(AInternalId), R, O));
+  Result := R <> 0;
+  AKomunikat := lgoGetString(O);
+end;
+
+class function TlgoKSeF2Utils.CreateInternalId(ANip, AUnitNumber: UTF8String
+  ): UTF8String;
+var
+  O: LGP_OBJECT;
+begin
+  O := nil;
+  lgoCheckResult(lgpKSeF2Utils_CreateInternalId(LGP_PCHAR(ANip),
+    LGP_PCHAR(AUnitNumber), O));
+  Result := lgoGetString(O);
 end;
 
 class function TlgoKSeF2Utils.LoadInvoiceMetadataFromStream(AStream: TStream

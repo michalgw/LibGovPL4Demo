@@ -580,6 +580,7 @@ exports
   lgpKSeF2_TokensStatusRev2,
   lgpKSeF2_TokensRevoke,
   lgpKSeF2_TokensApprove,
+  lgpKSeF2_TokensLimits,
 
   lgpKSeF2_TestdataSubject,
   lgpKSeF2_TestdataSubjectRemove,
@@ -643,6 +644,13 @@ exports
   lgpKSeF2_CollectiveIdentifiersInvoices2,
   lgpKSeF2_CollectiveIdentifiersKsef,
 
+  lgpKSeF2_InternalIdsCreate,
+  lgpKSeF2_InternalIdsCreate2,
+  lgpKSeF2_InternalIdsUpdate,
+  lgpKSeF2_InternalIdsUpdate2,
+  lgpKSeF2_InternalIdsQuery,
+  lgpKSeF2_InternalIdsQuery2,
+
   // KSeF 2.0 obiekty
   lgpKSeF2_CreateKSeFClass,
   lgpKSeF2_KSeFClassSetExt,
@@ -654,7 +662,10 @@ exports
   // KSeF 2.0 narzędzia
   lgpKSeF2Utils_IsKsefNumberValid,
   lgpKSeF2Utils_LoadInvoiceMetadataFromStream,
-  lgpKSeF2Utils_LoadInvoiceMetadataFromString
+  lgpKSeF2Utils_LoadInvoiceMetadataFromString,
+  lgpKSeF2Utils_ComputeInternalIdChecksum,
+  lgpKSeF2Utils_IsInternalIdValid,
+  lgpKSeF2Utils_CreateInternalId
 
   // Zgodność z poprzednią wersją biblioteki
 {$IFDEF LGP_LEGACY}
