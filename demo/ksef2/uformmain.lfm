@@ -9,10 +9,10 @@ inherited FormMain: TFormMain
   inherited PageControlMain: TPageControl
     Height = 582
     Width = 814
-    ActivePage = TabSheetKSeFToken
+    ActivePage = TabSheetKSeFLimit
     MultiLine = True
     Options = [nboMultiLine]
-    TabIndex = 9
+    TabIndex = 12
     inherited TabSheetSetup: TTabSheet
       ClientHeight = 514
       ClientWidth = 806
@@ -5338,20 +5338,390 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeFLimit: TTabSheet[11]
+    object TabSheetKSeF2InternalIds: TTabSheet[11]
+      Caption = 'KSeF2 - Identyfikatory wewnętrzne'
+      ClientHeight = 514
+      ClientWidth = 806
+      TabVisible = False
+      object ScrollBox12: TScrollBox
+        Left = 0
+        Height = 514
+        Top = 0
+        Width = 806
+        HorzScrollBar.Page = 551
+        VertScrollBar.Page = 492
+        Align = alClient
+        ClientHeight = 510
+        ClientWidth = 802
+        TabOrder = 0
+        object GroupBox51: TGroupBox
+          Left = 0
+          Height = 123
+          Top = 0
+          Width = 802
+          Align = alTop
+          AutoSize = True
+          Caption = 'Tworzenie identyfikatora wewnętrznego'
+          ClientHeight = 103
+          ClientWidth = 798
+          TabOrder = 0
+          object Label149: TLabel
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdId
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId: TEdit
+            AnchorSideLeft.Control = Label149
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox51
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label150: TLabel
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdName
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName: TEdit
+            AnchorSideLeft.Control = Label150
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdCreate: TButton
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdName
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 70
+            Width = 63
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Utwórz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdCreateClick
+          end
+        end
+        object GroupBox52: TGroupBox
+          Left = 0
+          Height = 123
+          Top = 123
+          Width = 802
+          Align = alTop
+          AutoSize = True
+          Caption = 'Aktualizacja identyfikatora wewnętrznego'
+          ClientHeight = 103
+          ClientWidth = 798
+          TabOrder = 1
+          object Label151: TLabel
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdId1
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId1: TEdit
+            AnchorSideLeft.Control = Label151
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox52
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label152: TLabel
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdName1
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName1: TEdit
+            AnchorSideLeft.Control = Label152
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId1
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdUpdate: TButton
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdName1
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 70
+            Width = 78
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Aktualizuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdUpdateClick
+          end
+        end
+        object GroupBox53: TGroupBox
+          Left = 0
+          Height = 154
+          Top = 246
+          Width = 802
+          Align = alTop
+          AutoSize = True
+          Caption = 'Pobranie listy identyfikatorów wewnętrznych'
+          ClientHeight = 134
+          ClientWidth = 798
+          TabOrder = 2
+          object Label153: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdId2
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId2: TEdit
+            AnchorSideLeft.Control = Label153
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox53
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label154: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName2: TEdit
+            AnchorSideLeft.Control = Label154
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId2
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdQuery: TButton
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdContTok
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 101
+            Width = 65
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Pobierz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdQueryClick
+          end
+          object Label155: TLabel
+            AnchorSideLeft.Control = SpinEditKSeFIntIdPageSize
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdContTok
+            AnchorSideTop.Side = asrCenter
+            Left = 181
+            Height = 15
+            Top = 74
+            Width = 270
+            BorderSpacing.Around = 8
+            Caption = 'Token służący do pobrania kolejnej strony wyników'
+          end
+          object EditKSeFIntIdContTok: TEdit
+            AnchorSideLeft.Control = Label155
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrBottom
+            AnchorSideRight.Control = GroupBox53
+            AnchorSideRight.Side = asrBottom
+            Left = 459
+            Height = 23
+            Top = 70
+            Width = 331
+            Anchors = [akTop, akLeft, akRight]
+            BorderSpacing.Around = 8
+            TabOrder = 3
+          end
+          object Label156: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = SpinEditKSeFIntIdPageSize
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 74
+            Width = 79
+            BorderSpacing.Around = 8
+            Caption = 'Rozmiar strony'
+          end
+          object SpinEditKSeFIntIdPageSize: TSpinEdit
+            AnchorSideLeft.Control = Label156
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrBottom
+            Left = 95
+            Height = 23
+            Top = 70
+            Width = 78
+            BorderSpacing.Around = 8
+            TabOrder = 4
+          end
+        end
+        object GroupBox54: TGroupBox
+          Left = 0
+          Height = 92
+          Top = 400
+          Width = 802
+          Align = alTop
+          AutoSize = True
+          Caption = 'Tworzenie identyfikatora wewnętrznego'
+          ClientHeight = 72
+          ClientWidth = 798
+          TabOrder = 3
+          object Label157: TLabel
+            AnchorSideLeft.Control = GroupBox54
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 19
+            BorderSpacing.Around = 8
+            Caption = 'NIP'
+          end
+          object EditKSeFIntIdGNIP: TEdit
+            AnchorSideLeft.Control = Label157
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox54
+            Left = 35
+            Height = 23
+            Top = 8
+            Width = 142
+            BorderSpacing.Around = 8
+            MaxLength = 10
+            NumbersOnly = True
+            TabOrder = 0
+          end
+          object Label158: TLabel
+            AnchorSideLeft.Control = EditKSeFIntIdGNIP
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdNumber
+            AnchorSideTop.Side = asrCenter
+            Left = 217
+            Height = 15
+            Top = 12
+            Width = 165
+            BorderSpacing.Left = 32
+            BorderSpacing.Around = 8
+            Caption = 'Czterocyfrowy numer jednostki'
+          end
+          object EditKSeFIntIdNumber: TEdit
+            AnchorSideLeft.Control = Label158
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox54
+            Left = 390
+            Height = 23
+            Top = 8
+            Width = 80
+            BorderSpacing.Around = 8
+            MaxLength = 4
+            NumbersOnly = True
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIKdGen: TButton
+            AnchorSideLeft.Control = GroupBox54
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 39
+            Width = 67
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Generuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIKdGenClick
+          end
+          object EditKSeFIntIdGen: TEdit
+            AnchorSideLeft.Control = ButtonKSeFIntIKdGen
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrBottom
+            Left = 99
+            Height = 23
+            Top = 39
+            Width = 223
+            BorderSpacing.Left = 16
+            BorderSpacing.Around = 8
+            TabOrder = 3
+          end
+        end
+      end
+    end
+    object TabSheetKSeFLimit: TTabSheet[12]
       Caption = 'KSeF2 - Limity i ograniczenia'
       ClientHeight = 514
       ClientWidth = 806
       TabVisible = False
       object GroupBox38: TGroupBox
         Left = 0
-        Height = 127
+        Height = 193
         Top = 0
         Width = 806
         Align = alTop
         AutoSize = True
         Caption = 'Limity i ograniczenia'
-        ClientHeight = 107
+        ClientHeight = 173
         ClientWidth = 802
         TabOrder = 0
         object ButtonKSeFLContext: TButton
@@ -5395,9 +5765,37 @@ inherited FormMain: TFormMain
           TabOrder = 2
           OnClick = ButtonKSeFLRateClick
         end
+        object ButtonKSeFLTokens: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLRate
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 107
+          Width = 212
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie danych o limicie tokenów'
+          TabOrder = 3
+          OnClick = ButtonKSeFLTokensClick
+        end
+        object ButtonKSeFLCerts: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLTokens
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 140
+          Width = 239
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie danych o limitach certyfikatów'
+          TabOrder = 4
+          OnClick = ButtonKSeFLCertsClick
+        end
       end
     end
-    object TabSheetKSeF2TestData: TTabSheet[12]
+    object TabSheetKSeF2TestData: TTabSheet[13]
       Caption = 'KSeF2 - Dane testowe'
       ClientHeight = 514
       ClientWidth = 806
@@ -5850,7 +6248,7 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeF2PublicKeys: TTabSheet[13]
+    object TabSheetKSeF2PublicKeys: TTabSheet[14]
       Caption = 'KSeF2 - Klucze publiczne'
       ClientHeight = 514
       ClientWidth = 806
@@ -5942,7 +6340,7 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeF2VerLinks: TTabSheet[14]
+    object TabSheetKSeF2VerLinks: TTabSheet[15]
       Caption = 'KSeF2 - Linki weryfikacyjne'
       ClientHeight = 514
       ClientWidth = 806

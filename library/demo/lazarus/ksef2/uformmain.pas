@@ -51,8 +51,13 @@ type
     ButtonKSeFDTUtworzPodmiot: TButton;
     ButtonKSeFGetPublicKeyCertificates: TButton;
     ButtonKSeFIClose: TButton;
+    ButtonKSeFIntIdCreate: TButton;
+    ButtonKSeFIntIdQuery: TButton;
+    ButtonKSeFIntIdUpdate: TButton;
+    ButtonKSeFIntIKdGen: TButton;
     ButtonKSeFIOpen: TButton;
     ButtonKSeFISend: TButton;
+    ButtonKSeFLCerts: TButton;
     ButtonKSeFLContext: TButton;
     ButtonKSeFLGen1: TButton;
     ButtonKSeFLGen2: TButton;
@@ -62,6 +67,7 @@ type
     ButtonKSeFLoadKeyToken: TButton;
     ButtonKSeFLRate: TButton;
     ButtonKSeFLSubject: TButton;
+    ButtonKSeFLTokens: TButton;
     ButtonKSeFSession: TButton;
     ButtonKSeFSessionInvoice: TButton;
     ButtonKSeFSessions: TButton;
@@ -178,6 +184,16 @@ type
     EditKSeFIFormCodeSystemCode: TEdit;
     EditKSeFIFormCodeValue: TEdit;
     EditKSeFIHashOfCorrectedInvoice: TEdit;
+    EditKSeFIntIdContTok: TEdit;
+    EditKSeFIntIdGen: TEdit;
+    EditKSeFIntIdGNIP: TEdit;
+    EditKSeFIntIdId: TEdit;
+    EditKSeFIntIdId1: TEdit;
+    EditKSeFIntIdId2: TEdit;
+    EditKSeFIntIdName: TEdit;
+    EditKSeFIntIdName1: TEdit;
+    EditKSeFIntIdName2: TEdit;
+    EditKSeFIntIdNumber: TEdit;
     EditKSeFLHash1: TEdit;
     EditKSeFLHash2: TEdit;
     EditKSeFLIdentifier2: TEdit;
@@ -268,6 +284,10 @@ type
     GroupBox49: TGroupBox;
     GroupBox5: TGroupBox;
     GroupBox50: TGroupBox;
+    GroupBox51: TGroupBox;
+    GroupBox52: TGroupBox;
+    GroupBox53: TGroupBox;
+    GroupBox54: TGroupBox;
     GroupBox6: TGroupBox;
     GroupBox7: TGroupBox;
     GroupBox8: TGroupBox;
@@ -335,7 +355,17 @@ type
     Label146: TLabel;
     Label147: TLabel;
     Label148: TLabel;
+    Label149: TLabel;
     Label15: TLabel;
+    Label150: TLabel;
+    Label151: TLabel;
+    Label152: TLabel;
+    Label153: TLabel;
+    Label154: TLabel;
+    Label155: TLabel;
+    Label156: TLabel;
+    Label157: TLabel;
+    Label158: TLabel;
     Label16: TLabel;
     Label17: TLabel;
     Label18: TLabel;
@@ -443,6 +473,7 @@ type
     SaveDialogKSeFBPart: TSaveDialog;
     ScrollBox10: TScrollBox;
     ScrollBox11: TScrollBox;
+    ScrollBox12: TScrollBox;
     ScrollBox2: TScrollBox;
     ScrollBox3: TScrollBox;
     ScrollBox4: TScrollBox;
@@ -460,6 +491,7 @@ type
     SpinEditKSeFBPartSize: TSpinEdit;
     SpinEditKSeFDPageOffset: TSpinEdit;
     SpinEditKSeFDPageSize: TSpinEdit;
+    SpinEditKSeFIntIdPageSize: TSpinEdit;
     SpinEditKSeFS1PageSize1: TSpinEdit;
     SpinEditKSeFS1PageSize2: TSpinEdit;
     SpinEditKSeFSPageSize1: TSpinEdit;
@@ -469,6 +501,7 @@ type
     StringGridDTUPSubunits: TStringGrid;
     StringGridKSeFBEncOutFiles: TStringGrid;
     StringGridKSeFColId: TStringGrid;
+    TabSheetKSeF2InternalIds: TTabSheet;
     TabSheetKSeFColId: TTabSheet;
     TabSheetKSeFLimit: TTabSheet;
     TabSheetKSeF2VerLinks: TTabSheet;
@@ -516,8 +549,13 @@ type
     procedure ButtonKSeFDTUtworzPodmiotClick(Sender: TObject);
     procedure ButtonKSeFGetPublicKeyCertificatesClick(Sender: TObject);
     procedure ButtonKSeFICloseClick(Sender: TObject);
+    procedure ButtonKSeFIntIdCreateClick(Sender: TObject);
+    procedure ButtonKSeFIntIdQueryClick(Sender: TObject);
+    procedure ButtonKSeFIntIdUpdateClick(Sender: TObject);
+    procedure ButtonKSeFIntIKdGenClick(Sender: TObject);
     procedure ButtonKSeFIOpenClick(Sender: TObject);
     procedure ButtonKSeFISendClick(Sender: TObject);
+    procedure ButtonKSeFLCertsClick(Sender: TObject);
     procedure ButtonKSeFLContextClick(Sender: TObject);
     procedure ButtonKSeFLGen1Click(Sender: TObject);
     procedure ButtonKSeFLGen2Click(Sender: TObject);
@@ -527,6 +565,7 @@ type
     procedure ButtonKSeFLoadKeyTokenClick(Sender: TObject);
     procedure ButtonKSeFLRateClick(Sender: TObject);
     procedure ButtonKSeFLSubjectClick(Sender: TObject);
+    procedure ButtonKSeFLTokensClick(Sender: TObject);
     procedure ButtonKSeFSessionClick(Sender: TObject);
     procedure ButtonKSeFSessionInvoiceClick(Sender: TObject);
     procedure ButtonKSeFSessionsClick(Sender: TObject);
@@ -1569,6 +1608,51 @@ begin
   end;
 end;
 
+procedure TFormMain.ButtonKSeFIntIdCreateClick(Sender: TObject);
+begin
+  Debug('Tworzenie identyfikatora wewnętrznego', True);
+  try
+    KSeF.InternalIdsCreate(EditKSeFIntIdId.Text, EditKSeFIntIdName.Text);
+    Debug('Utworzono.');
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TFormMain.ButtonKSeFIntIdQueryClick(Sender: TObject);
+var
+  Response: TKSeF2QueryInternalIdsResponse;
+begin
+  Debug('TPobranie listy identyfikatorów wewnętrznych', True);
+  try
+    Response := KSeF.InternalIdsQuery(EditKSeFIntIdId2.Text, EditKSeFIntIdName2.Text,
+      EditKSeFIntIdContTok.Text, SpinEditKSeFIntIdPageSize.Value);
+    Debug('Pobrano wierszy: ' + IntToStr(Response.InternalIds.Count));
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TFormMain.ButtonKSeFIntIdUpdateClick(Sender: TObject);
+begin
+  Debug('Tworzenie identyfikatora wewnętrznego', True);
+  try
+    KSeF.InternalIdsUpdate(EditKSeFIntIdId1.Text, EditKSeFIntIdName1.Text);
+    Debug('Zaktualizowano.');
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TFormMain.ButtonKSeFIntIKdGenClick(Sender: TObject);
+begin
+  EditKSeFIntIdGen.Text := TlgoKSeF2Utils.CreateInternalId(EditKSeFIntIdGNIP.Text, EditKSeFIntIdNumber.Text);
+end;
+
 procedure TFormMain.ButtonKSeFIOpenClick(Sender: TObject);
 var
   RefNo: String;
@@ -1605,6 +1689,21 @@ begin
   finally
     if Assigned(InvoiceFileStream) then
       InvoiceFileStream.Free;
+  end;
+end;
+
+procedure TFormMain.ButtonKSeFLCertsClick(Sender: TObject);
+var
+  Response: TKSeF2CertificateLimitsResponse;
+begin
+  Debug('Pobranie danych o limitach certyfikatów', True);
+  try
+    Response := KSeF.CertificatesLimits;
+    Debug('Odpowiedź: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
   end;
 end;
 
@@ -1685,6 +1784,21 @@ begin
   Debug('Pobranie limitów dla bieżącego podmiotu', True);
   try
     Response := KSeF.LimitsSubject;
+    Debug('Odpowiedź: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TFormMain.ButtonKSeFLTokensClick(Sender: TObject);
+var
+  Response: TKSeF2TokenLimitsResponse;
+begin
+  Debug('Pobranie danych o limicie tokenów', True);
+  try
+    Response := KSeF.TokensLimits;
     Debug('Odpowiedź: ' + Response.RawResponse);
     AddObject(Response);
   except
@@ -1870,7 +1984,7 @@ begin
   try
     Perms := [];
     for Perm in TKSeF2TokenPermissionType do
-      if CheckGroupKSeFTKPermisions.Checked[Ord(Perm)] then
+      if CheckGroupKSeFTKPermisionsR2.Checked[Ord(Perm)] then
         Include(Perms, Perm);
     if DateTimePickerKSeFTKValidFromR2.DateIsNull then
       ValidFrom := 0
@@ -1880,7 +1994,7 @@ begin
       ValidTo := 0
     else
       ValidTo := DateTimePickerKSeFTKValidToR2.DateTime;
-    Response := KSeF.TokensGenerateRev2(Perms, EditKSeFTKDescription.Text,
+    Response := KSeF.TokensGenerateRev2(Perms, EditKSeFTKDescriptionR2.Text,
       ValidFrom, ValidTo);
     Debug('Odpowiedź: ' + Response.RawResponse);
     Debug('Utworzono token: ' + Response.Token);
@@ -2199,6 +2313,7 @@ begin
   TabSheetKSeFToken.TabVisible := AValue;
   TabSheetKSeFLimit.TabVisible := AValue;
   TabSheetKSeFColId.TabVisible := AValue;
+  TabSheetKSeF2InternalIds.TabVisible := AValue;
 end;
 
 procedure TFormMain.PopupMenuKeysClick(Sender: TObject);

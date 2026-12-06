@@ -1,20 +1,20 @@
 inherited FormMain: TFormMain
   Caption = 'LibGovPL 4 - KSeF 2.0'
   inherited PageControlMain: TPageControl
-    ActivePage = TabSheetKSeFToken
+    ActivePage = TabSheetKSeFLimit
     MultiLine = True
     Options = [nboMultiLine]
-    TabIndex = 9
+    TabIndex = 12
     inherited TabSheetSetup: TTabSheet
-      ClientHeight = 410
+      ClientHeight = 390
       inherited PanelSetup: TPanel
-        Top = 369
+        Top = 349
       end
       inherited ScrollBox1: TScrollBox
-        Height = 369
+        Height = 349
         HorzScrollBar.Page = 382
         VertScrollBar.Page = 340
-        ClientHeight = 365
+        ClientHeight = 345
         object GroupBoxKSeFSetup: TGroupBox[1]
           Left = 0
           Height = 193
@@ -163,31 +163,31 @@ inherited FormMain: TFormMain
       end
     end
     inherited TabSheetCert: TTabSheet
-      ClientHeight = 410
+      ClientHeight = 390
       inherited ListViewCert: TListView
-        Height = 367
+        Height = 347
       end
       inherited Panel3: TPanel
-        Top = 367
+        Top = 347
       end
     end
     inherited TabSheetPKCS11: TTabSheet
-      ClientHeight = 410
+      ClientHeight = 390
     end
     object TabSheetKSeF2Auth: TTabSheet[3]
       Caption = 'KSeF2 - Uwierzytelnianie'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox3: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 680
-        VertScrollBar.Page = 389
+        VertScrollBar.Page = 369
         Align = alClient
-        ClientHeight = 389
+        ClientHeight = 369
         ClientWidth = 680
         TabOrder = 0
         object GroupBoxKSeFA1: TGroupBox
@@ -980,30 +980,30 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFInteractive: TTabSheet[4]
       Caption = 'KSeF2 - Wysyłka interaktywna'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox4: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 416
-        VertScrollBar.Page = 396
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
-        ClientWidth = 697
+        ClientHeight = 386
+        ClientWidth = 680
         TabOrder = 0
         object GroupBox9: TGroupBox
           Left = 0
           Height = 61
           Top = 335
-          Width = 697
+          Width = 680
           Align = alTop
           AutoSize = True
           Caption = 'Zamknięcie sesji interaktywnej'
           ClientHeight = 41
-          ClientWidth = 693
+          ClientWidth = 676
           TabOrder = 0
           object ButtonKSeFIClose: TButton
             AnchorSideLeft.Control = GroupBox9
@@ -1023,12 +1023,12 @@ inherited FormMain: TFormMain
           Left = 0
           Height = 150
           Top = 185
-          Width = 697
+          Width = 680
           Align = alTop
           AutoSize = True
           Caption = 'Wysłanie faktury'
           ClientHeight = 130
-          ClientWidth = 693
+          ClientWidth = 676
           TabOrder = 1
           object Label31: TLabel
             AnchorSideLeft.Control = GroupBox8
@@ -1050,7 +1050,7 @@ inherited FormMain: TFormMain
             Left = 110
             Height = 23
             Top = 8
-            Width = 575
+            Width = 558
             FilterIndex = 0
             HideDirectories = False
             ButtonWidth = 23
@@ -1093,7 +1093,7 @@ inherited FormMain: TFormMain
             Left = 324
             Height = 23
             Top = 66
-            Width = 361
+            Width = 344
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Around = 8
             TabOrder = 2
@@ -1117,12 +1117,12 @@ inherited FormMain: TFormMain
           Left = 0
           Height = 185
           Top = 0
-          Width = 697
+          Width = 680
           Align = alTop
           AutoSize = True
           Caption = 'Otwarcie sesji interaktywnej'
           ClientHeight = 165
-          ClientWidth = 693
+          ClientWidth = 676
           TabOrder = 2
           object Label27: TLabel
             AnchorSideLeft.Control = GroupBox7
@@ -1201,7 +1201,7 @@ inherited FormMain: TFormMain
             Left = 82
             Height = 23
             Top = 39
-            Width = 603
+            Width = 586
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Around = 8
             TabOrder = 1
@@ -1216,7 +1216,7 @@ inherited FormMain: TFormMain
             Left = 96
             Height = 23
             Top = 70
-            Width = 589
+            Width = 572
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Around = 8
             TabOrder = 2
@@ -1231,7 +1231,7 @@ inherited FormMain: TFormMain
             Left = 44
             Height = 23
             Top = 101
-            Width = 641
+            Width = 624
             Anchors = [akTop, akLeft, akRight]
             BorderSpacing.Around = 8
             TabOrder = 3
@@ -1255,18 +1255,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFBatch: TTabSheet[5]
       Caption = 'KSeF2 - Wysyłka wsadowa'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox7: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 419
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBoxKSeFB1: TGroupBox
@@ -1641,18 +1641,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFStatus: TTabSheet[6]
       Caption = 'KSeF2 - Status wysyłki'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox5: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 466
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox10: TGroupBox
@@ -2379,18 +2379,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFUpo: TTabSheet[7]
       Caption = 'KSeF2 - UPO'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox6: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 406
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox18: TGroupBox
@@ -2724,18 +2724,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFDownload: TTabSheet[8]
       Caption = 'KSeF2 - Pobieranie faktur'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox8: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 680
-        VertScrollBar.Page = 389
+        VertScrollBar.Page = 369
         Align = alClient
-        ClientHeight = 389
+        ClientHeight = 369
         ClientWidth = 680
         TabOrder = 0
         object GroupBox22: TGroupBox
@@ -3764,18 +3764,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFToken: TTabSheet[9]
       Caption = 'KSeF2 - Tokeny KSeF'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox9: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 551
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox31: TGroupBox
@@ -4713,18 +4713,18 @@ inherited FormMain: TFormMain
     end
     object TabSheetKSeFColId: TTabSheet[10]
       Caption = 'KSeF2 - Identyfikatory zbiorcze'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox11: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 407
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox43: TGroupBox
@@ -5241,20 +5241,477 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeF2TestData: TTabSheet[11]
+    object TabSheetKSeF2InternalIds: TTabSheet[11]
+      Caption = 'KSeF2 - Identyfikatory wewnętrzne'
+      ClientHeight = 390
+      ClientWidth = 701
+      TabVisible = False
+      object ScrollBox12: TScrollBox
+        Left = 0
+        Height = 390
+        Top = 0
+        Width = 701
+        HorzScrollBar.Page = 551
+        VertScrollBar.Page = 386
+        Align = alClient
+        ClientHeight = 386
+        ClientWidth = 680
+        TabOrder = 0
+        object GroupBox51: TGroupBox
+          Left = 0
+          Height = 123
+          Top = 0
+          Width = 680
+          Align = alTop
+          AutoSize = True
+          Caption = 'Tworzenie identyfikatora wewnętrznego'
+          ClientHeight = 103
+          ClientWidth = 676
+          TabOrder = 0
+          object Label149: TLabel
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdId
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId: TEdit
+            AnchorSideLeft.Control = Label149
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox51
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label150: TLabel
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdName
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName: TEdit
+            AnchorSideLeft.Control = Label150
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdCreate: TButton
+            AnchorSideLeft.Control = GroupBox51
+            AnchorSideTop.Control = EditKSeFIntIdName
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 70
+            Width = 63
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Utwórz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdCreateClick
+          end
+        end
+        object GroupBox52: TGroupBox
+          Left = 0
+          Height = 123
+          Top = 123
+          Width = 680
+          Align = alTop
+          AutoSize = True
+          Caption = 'Aktualizacja identyfikatora wewnętrznego'
+          ClientHeight = 103
+          ClientWidth = 676
+          TabOrder = 1
+          object Label151: TLabel
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdId1
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId1: TEdit
+            AnchorSideLeft.Control = Label151
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox52
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label152: TLabel
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdName1
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName1: TEdit
+            AnchorSideLeft.Control = Label152
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId1
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdUpdate: TButton
+            AnchorSideLeft.Control = GroupBox52
+            AnchorSideTop.Control = EditKSeFIntIdName1
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 70
+            Width = 78
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Aktualizuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdUpdateClick
+          end
+        end
+        object GroupBox53: TGroupBox
+          Left = 0
+          Height = 154
+          Top = 246
+          Width = 680
+          Align = alTop
+          AutoSize = True
+          Caption = 'Pobranie listy identyfikatorów wewnętrznych'
+          ClientHeight = 134
+          ClientWidth = 676
+          TabOrder = 2
+          object Label153: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdId2
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 133
+            BorderSpacing.Around = 8
+            Caption = 'Identyfikator wewnętrzny'
+          end
+          object EditKSeFIntIdId2: TEdit
+            AnchorSideLeft.Control = Label153
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox53
+            Left = 149
+            Height = 23
+            Top = 8
+            Width = 178
+            BorderSpacing.Around = 8
+            TabOrder = 0
+          end
+          object Label154: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 43
+            Width = 86
+            BorderSpacing.Around = 8
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdName2: TEdit
+            AnchorSideLeft.Control = Label154
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdId2
+            AnchorSideTop.Side = asrBottom
+            Left = 102
+            Height = 23
+            Top = 39
+            Width = 402
+            BorderSpacing.Around = 8
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdQuery: TButton
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = EditKSeFIntIdContTok
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 101
+            Width = 65
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Pobierz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdQueryClick
+          end
+          object Label155: TLabel
+            AnchorSideLeft.Control = SpinEditKSeFIntIdPageSize
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdContTok
+            AnchorSideTop.Side = asrCenter
+            Left = 181
+            Height = 15
+            Top = 74
+            Width = 270
+            BorderSpacing.Around = 8
+            Caption = 'Token służący do pobrania kolejnej strony wyników'
+          end
+          object EditKSeFIntIdContTok: TEdit
+            AnchorSideLeft.Control = Label155
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrBottom
+            AnchorSideRight.Control = GroupBox53
+            AnchorSideRight.Side = asrBottom
+            Left = 459
+            Height = 23
+            Top = 70
+            Width = 209
+            Anchors = [akTop, akLeft, akRight]
+            BorderSpacing.Around = 8
+            TabOrder = 3
+          end
+          object Label156: TLabel
+            AnchorSideLeft.Control = GroupBox53
+            AnchorSideTop.Control = SpinEditKSeFIntIdPageSize
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 74
+            Width = 79
+            BorderSpacing.Around = 8
+            Caption = 'Rozmiar strony'
+          end
+          object SpinEditKSeFIntIdPageSize: TSpinEdit
+            AnchorSideLeft.Control = Label156
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdName2
+            AnchorSideTop.Side = asrBottom
+            Left = 95
+            Height = 23
+            Top = 70
+            Width = 78
+            BorderSpacing.Around = 8
+            TabOrder = 4
+          end
+        end
+        object GroupBox54: TGroupBox
+          Left = 0
+          Height = 92
+          Top = 400
+          Width = 680
+          Align = alTop
+          AutoSize = True
+          Caption = 'Tworzenie identyfikatora wewnętrznego'
+          ClientHeight = 72
+          ClientWidth = 676
+          TabOrder = 3
+          object Label157: TLabel
+            AnchorSideLeft.Control = GroupBox54
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrCenter
+            Left = 8
+            Height = 15
+            Top = 12
+            Width = 19
+            BorderSpacing.Around = 8
+            Caption = 'NIP'
+          end
+          object EditKSeFIntIdGNIP: TEdit
+            AnchorSideLeft.Control = Label157
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox54
+            Left = 35
+            Height = 23
+            Top = 8
+            Width = 142
+            BorderSpacing.Around = 8
+            MaxLength = 10
+            NumbersOnly = True
+            TabOrder = 0
+          end
+          object Label158: TLabel
+            AnchorSideLeft.Control = EditKSeFIntIdGNIP
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdNumber
+            AnchorSideTop.Side = asrCenter
+            Left = 217
+            Height = 15
+            Top = 12
+            Width = 165
+            BorderSpacing.Left = 32
+            BorderSpacing.Around = 8
+            Caption = 'Czterocyfrowy numer jednostki'
+          end
+          object EditKSeFIntIdNumber: TEdit
+            AnchorSideLeft.Control = Label158
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = GroupBox54
+            Left = 390
+            Height = 23
+            Top = 8
+            Width = 80
+            BorderSpacing.Around = 8
+            MaxLength = 4
+            NumbersOnly = True
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIKdGen: TButton
+            AnchorSideLeft.Control = GroupBox54
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrBottom
+            Left = 8
+            Height = 25
+            Top = 39
+            Width = 67
+            AutoSize = True
+            BorderSpacing.Around = 8
+            Caption = 'Generuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIKdGenClick
+          end
+          object EditKSeFIntIdGen: TEdit
+            AnchorSideLeft.Control = ButtonKSeFIntIKdGen
+            AnchorSideLeft.Side = asrBottom
+            AnchorSideTop.Control = EditKSeFIntIdGNIP
+            AnchorSideTop.Side = asrBottom
+            Left = 99
+            Height = 23
+            Top = 39
+            Width = 223
+            BorderSpacing.Left = 16
+            BorderSpacing.Around = 8
+            TabOrder = 3
+          end
+        end
+      end
+    end
+    object TabSheetKSeFLimit: TTabSheet[12]
+      Caption = 'KSeF2 - Limity i ograniczenia'
+      ClientHeight = 390
+      ClientWidth = 701
+      TabVisible = False
+      object GroupBox38: TGroupBox
+        Left = 0
+        Height = 193
+        Top = 0
+        Width = 701
+        Align = alTop
+        AutoSize = True
+        Caption = 'Limity i ograniczenia'
+        ClientHeight = 173
+        ClientWidth = 697
+        TabOrder = 0
+        object ButtonKSeFLContext: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = GroupBox38
+          Left = 8
+          Height = 25
+          Top = 8
+          Width = 246
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie limitów dla bieżącego kontekstu'
+          TabOrder = 0
+          OnClick = ButtonKSeFLContextClick
+        end
+        object ButtonKSeFLSubject: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLContext
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 41
+          Width = 247
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie limitów dla bieżącego podmiotu'
+          TabOrder = 1
+          OnClick = ButtonKSeFLSubjectClick
+        end
+        object ButtonKSeFLRate: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLSubject
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 74
+          Width = 276
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie aktualnie obowiązujących limitów API'
+          TabOrder = 2
+          OnClick = ButtonKSeFLRateClick
+        end
+        object ButtonKSeFLTokens: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLRate
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 107
+          Width = 212
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie danych o limicie tokenów'
+          TabOrder = 3
+          OnClick = ButtonKSeFLTokensClick
+        end
+        object ButtonKSeFLCerts: TButton
+          AnchorSideLeft.Control = GroupBox38
+          AnchorSideTop.Control = ButtonKSeFLTokens
+          AnchorSideTop.Side = asrBottom
+          Left = 8
+          Height = 25
+          Top = 140
+          Width = 239
+          AutoSize = True
+          BorderSpacing.Around = 8
+          Caption = 'Pobranie danych o limitach certyfikatów'
+          TabOrder = 4
+          OnClick = ButtonKSeFLCertsClick
+        end
+      end
+    end
+    object TabSheetKSeF2TestData: TTabSheet[13]
       Caption = 'KSeF2 - Dane testowe'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox2: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 439
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox1: TGroupBox
@@ -5694,9 +6151,9 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeF2PublicKeys: TTabSheet[12]
+    object TabSheetKSeF2PublicKeys: TTabSheet[14]
       Caption = 'KSeF2 - Klucze publiczne'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object GroupBox6: TGroupBox
@@ -5786,20 +6243,20 @@ inherited FormMain: TFormMain
         end
       end
     end
-    object TabSheetKSeF2VerLinks: TTabSheet[13]
+    object TabSheetKSeF2VerLinks: TTabSheet[15]
       Caption = 'KSeF2 - Linki weryfikacyjne'
-      ClientHeight = 410
+      ClientHeight = 390
       ClientWidth = 701
       TabVisible = False
       object ScrollBox10: TScrollBox
         Left = 0
-        Height = 410
+        Height = 390
         Top = 0
         Width = 701
         HorzScrollBar.Page = 392
-        VertScrollBar.Page = 406
+        VertScrollBar.Page = 386
         Align = alClient
-        ClientHeight = 406
+        ClientHeight = 386
         ClientWidth = 680
         TabOrder = 0
         object GroupBox35: TGroupBox

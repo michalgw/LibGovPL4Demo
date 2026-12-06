@@ -530,6 +530,44 @@ type
     Label153: TLabel;
     EditKSeFTKAReferenceNumber: TEdit;
     ButtonKSeFTKApprove: TButton;
+    TabSheetKSeF2InternalIds: TTabSheet;
+    ScrollBox12: TScrollBox;
+    GroupBox51: TGroupBox;
+    Label154: TLabel;
+    Label155: TLabel;
+    EditKSeFIntIdId: TEdit;
+    EditKSeFIntIdName: TEdit;
+    ButtonKSeFIntIdCreate: TButton;
+    GroupBox52: TGroupBox;
+    Label156: TLabel;
+    Label157: TLabel;
+    EditKSeFIntIdId1: TEdit;
+    EditKSeFIntIdName1: TEdit;
+    ButtonKSeFIntIdUpdate: TButton;
+    GroupBox53: TGroupBox;
+    Label158: TLabel;
+    Label159: TLabel;
+    Label160: TLabel;
+    Label161: TLabel;
+    EditKSeFIntIdId2: TEdit;
+    EditKSeFIntIdName2: TEdit;
+    ButtonKSeFIntIdQuery: TButton;
+    EditKSeFIntIdContTok: TEdit;
+    SpinEditKSeFIntIdPageSize: TSpinEdit;
+    GroupBox54: TGroupBox;
+    Label162: TLabel;
+    Label163: TLabel;
+    EditKSeFIntIdGNIP: TEdit;
+    EditKSeFIntIdNumber: TEdit;
+    ButtonKSeFIntIKdGen: TButton;
+    EditKSeFIntIdGen: TEdit;
+    TabSheetKSeFLimit: TTabSheet;
+    GroupBox38: TGroupBox;
+    ButtonKSeFLContext: TButton;
+    ButtonKSeFLSubject: TButton;
+    ButtonKSeFLRate: TButton;
+    ButtonKSeFLTokens: TButton;
+    ButtonKSeFLCerts: TButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure ButtonSetupClick(Sender: TObject);
@@ -610,6 +648,15 @@ type
     procedure ButtonKSeFTKListR2Click(Sender: TObject);
     procedure ButtonKSeFTKStatusR2Click(Sender: TObject);
     procedure ButtonKSeFTKApproveClick(Sender: TObject);
+    procedure ButtonKSeFIntIdCreateClick(Sender: TObject);
+    procedure ButtonKSeFIntIdUpdateClick(Sender: TObject);
+    procedure ButtonKSeFIntIdQueryClick(Sender: TObject);
+    procedure ButtonKSeFIntIKdGenClick(Sender: TObject);
+    procedure ButtonKSeFLContextClick(Sender: TObject);
+    procedure ButtonKSeFLSubjectClick(Sender: TObject);
+    procedure ButtonKSeFLRateClick(Sender: TObject);
+    procedure ButtonKSeFLTokensClick(Sender: TObject);
+    procedure ButtonKSeFLCertsClick(Sender: TObject);
   private
     { Private declarations }
     PopupSignerMode: (mUISelect, mLoad);
@@ -935,6 +982,8 @@ begin
   TabSheetKSeFDownload.TabVisible := AValue;
   TabSheetKSeFToken.TabVisible := AValue;
   TabSheetKSeFColId.TabVisible := AValue;
+  TabSheetKSeF2InternalIds.TabVisible := AValue;
+  TabSheetKSeFLimit.TabVisible := AValue;
 end;
 
 procedure TForm1.PopupMenuKeysClick(Sender: TObject);
@@ -2727,6 +2776,126 @@ begin
   try
     KSeF.TokensApprove(EditKSeFTKAReferenceNumber.Text);
     Debug('Zatwierdzono');
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFIntIdCreateClick(Sender: TObject);
+begin
+  Debug('Tworzenie identyfikatora wewnêtrznego', True);
+  try
+    KSeF.InternalIdsCreate(EditKSeFIntIdId.Text, EditKSeFIntIdName.Text);
+    Debug('Utworzono.');
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFIntIdUpdateClick(Sender: TObject);
+begin
+  Debug('Tworzenie identyfikatora wewnêtrznego', True);
+  try
+    KSeF.InternalIdsUpdate(EditKSeFIntIdId1.Text, EditKSeFIntIdName1.Text);
+    Debug('Zaktualizowano.');
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFIntIdQueryClick(Sender: TObject);
+var
+  Response: TKSeF2QueryInternalIdsResponse;
+begin
+  Debug('TPobranie listy identyfikatorów wewnêtrznych', True);
+  try
+    Response := KSeF.InternalIdsQuery(EditKSeFIntIdId2.Text, EditKSeFIntIdName2.Text,
+      EditKSeFIntIdContTok.Text, SpinEditKSeFIntIdPageSize.Value);
+    Debug('Pobrano wierszy: ' + IntToStr(Response.InternalIds.Count));
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFIntIKdGenClick(Sender: TObject);
+begin
+  EditKSeFIntIdGen.Text := TlgoKSeF2Utils.CreateInternalId(EditKSeFIntIdGNIP.Text, EditKSeFIntIdNumber.Text);
+end;
+
+procedure TForm1.ButtonKSeFLContextClick(Sender: TObject);
+var
+  Response: TKSeF2EffectiveContextLimits;
+begin
+  Debug('Pobranie limitów dla bie¿¹cego kontekstu', True);
+  try
+    Response := KSeF.LimitsContext;
+    Debug('OdpowiedŸ: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFLSubjectClick(Sender: TObject);
+var
+  Response: TKSeF2EffectiveSubjectLimits;
+begin
+  Debug('Pobranie limitów dla bie¿¹cego podmiotu', True);
+  try
+    Response := KSeF.LimitsSubject;
+    Debug('OdpowiedŸ: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFLRateClick(Sender: TObject);
+var
+  Response: TKSeF2EffectiveApiRateLimits;
+begin
+  Debug('Pobranie aktualnie obowi¹zuj¹cych limitów API', True);
+  try
+    Response := KSeF.LimitsRate;
+    Debug('OdpowiedŸ: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFLTokensClick(Sender: TObject);
+var
+  Response: TKSeF2TokenLimitsResponse;
+begin
+  Debug('Pobranie danych o limicie tokenów', True);
+  try
+    Response := KSeF.TokensLimits;
+    Debug('OdpowiedŸ: ' + Response.RawResponse);
+    AddObject(Response);
+  except
+    on E: Exception do
+      DebugException(E);
+  end;
+end;
+
+procedure TForm1.ButtonKSeFLCertsClick(Sender: TObject);
+var
+  Response: TKSeF2CertificateLimitsResponse;
+begin
+  Debug('Pobranie danych o limitach certyfikatów', True);
+  try
+    Response := KSeF.CertificatesLimits;
+    Debug('OdpowiedŸ: ' + Response.RawResponse);
+    AddObject(Response);
   except
     on E: Exception do
       DebugException(E);

@@ -4602,6 +4602,306 @@ object Form1: TForm1
         end
       end
     end
+    object TabSheetKSeF2InternalIds: TTabSheet
+      Caption = 'KSeF2 - Identyfikatory wewn'#281'trzne'
+      ImageIndex = 14
+      TabVisible = False
+      object ScrollBox12: TScrollBox
+        Left = 0
+        Top = 0
+        Width = 784
+        Height = 457
+        Align = alClient
+        TabOrder = 0
+        object GroupBox51: TGroupBox
+          Left = 0
+          Top = 0
+          Width = 763
+          Height = 123
+          Align = alTop
+          Caption = 'Tworzenie identyfikatora wewn'#281'trznego'
+          TabOrder = 0
+          object Label154: TLabel
+            Left = 8
+            Top = 28
+            Width = 117
+            Height = 13
+            Caption = 'Identyfikator wewn'#281'trzny'
+          end
+          object Label155: TLabel
+            Left = 8
+            Top = 43
+            Width = 78
+            Height = 13
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdId: TEdit
+            Left = 149
+            Top = 24
+            Width = 178
+            Height = 21
+            TabOrder = 0
+          end
+          object EditKSeFIntIdName: TEdit
+            Left = 102
+            Top = 55
+            Width = 402
+            Height = 21
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdCreate: TButton
+            Left = 8
+            Top = 86
+            Width = 63
+            Height = 25
+            Caption = 'Utw'#243'rz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdCreateClick
+          end
+        end
+        object GroupBox52: TGroupBox
+          Left = 0
+          Top = 123
+          Width = 763
+          Height = 123
+          Align = alTop
+          Caption = 'Aktualizacja identyfikatora wewn'#281'trznego'
+          TabOrder = 1
+          object Label156: TLabel
+            Left = 8
+            Top = 28
+            Width = 117
+            Height = 13
+            Caption = 'Identyfikator wewn'#281'trzny'
+          end
+          object Label157: TLabel
+            Left = 8
+            Top = 59
+            Width = 78
+            Height = 13
+            Caption = 'Nazwa jednostki'
+          end
+          object EditKSeFIntIdId1: TEdit
+            Left = 149
+            Top = 24
+            Width = 178
+            Height = 21
+            TabOrder = 0
+          end
+          object EditKSeFIntIdName1: TEdit
+            Left = 102
+            Top = 55
+            Width = 402
+            Height = 21
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdUpdate: TButton
+            Left = 8
+            Top = 86
+            Width = 78
+            Height = 25
+            Caption = 'Aktualizuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdUpdateClick
+          end
+        end
+        object GroupBox53: TGroupBox
+          Left = 0
+          Top = 246
+          Width = 763
+          Height = 154
+          Align = alTop
+          Caption = 'Pobranie listy identyfikator'#243'w wewn'#281'trznych'
+          TabOrder = 2
+          DesignSize = (
+            763
+            154)
+          object Label158: TLabel
+            Left = 8
+            Top = 28
+            Width = 117
+            Height = 13
+            Caption = 'Identyfikator wewn'#281'trzny'
+          end
+          object Label159: TLabel
+            Left = 8
+            Top = 59
+            Width = 78
+            Height = 13
+            Caption = 'Nazwa jednostki'
+          end
+          object Label160: TLabel
+            Left = 181
+            Top = 90
+            Width = 244
+            Height = 13
+            Caption = 'Token s'#322'u'#380#261'cy do pobrania kolejnej strony wynik'#243'w'
+          end
+          object Label161: TLabel
+            Left = 8
+            Top = 90
+            Width = 69
+            Height = 13
+            Caption = 'Rozmiar strony'
+          end
+          object EditKSeFIntIdId2: TEdit
+            Left = 149
+            Top = 24
+            Width = 178
+            Height = 21
+            TabOrder = 0
+          end
+          object EditKSeFIntIdName2: TEdit
+            Left = 102
+            Top = 55
+            Width = 402
+            Height = 21
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIdQuery: TButton
+            Left = 8
+            Top = 117
+            Width = 65
+            Height = 25
+            Caption = 'Pobierz'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIdQueryClick
+          end
+          object EditKSeFIntIdContTok: TEdit
+            Left = 459
+            Top = 86
+            Width = 331
+            Height = 21
+            Anchors = [akLeft, akTop, akRight]
+            TabOrder = 3
+          end
+          object SpinEditKSeFIntIdPageSize: TSpinEdit
+            Left = 95
+            Top = 86
+            Width = 78
+            Height = 22
+            MaxValue = 0
+            MinValue = 0
+            TabOrder = 4
+            Value = 0
+          end
+        end
+        object GroupBox54: TGroupBox
+          Left = 0
+          Top = 400
+          Width = 763
+          Height = 92
+          Align = alTop
+          Caption = 'Tworzenie identyfikatora wewn'#281'trznego'
+          TabOrder = 3
+          object Label162: TLabel
+            Left = 8
+            Top = 28
+            Width = 18
+            Height = 13
+            Caption = 'NIP'
+          end
+          object Label163: TLabel
+            Left = 217
+            Top = 28
+            Width = 143
+            Height = 13
+            Caption = 'Czterocyfrowy numer jednostki'
+          end
+          object EditKSeFIntIdGNIP: TEdit
+            Left = 35
+            Top = 24
+            Width = 142
+            Height = 21
+            MaxLength = 10
+            TabOrder = 0
+          end
+          object EditKSeFIntIdNumber: TEdit
+            Left = 390
+            Top = 24
+            Width = 80
+            Height = 21
+            MaxLength = 4
+            TabOrder = 1
+          end
+          object ButtonKSeFIntIKdGen: TButton
+            Left = 8
+            Top = 55
+            Width = 67
+            Height = 25
+            Caption = 'Generuj'
+            TabOrder = 2
+            OnClick = ButtonKSeFIntIKdGenClick
+          end
+          object EditKSeFIntIdGen: TEdit
+            Left = 99
+            Top = 55
+            Width = 223
+            Height = 21
+            TabOrder = 3
+          end
+        end
+      end
+    end
+    object TabSheetKSeFLimit: TTabSheet
+      Caption = 'KSeF2 - Limity i ograniczenia'
+      ImageIndex = 15
+      TabVisible = False
+      object GroupBox38: TGroupBox
+        Left = 0
+        Top = 0
+        Width = 784
+        Height = 192
+        Align = alTop
+        Caption = 'Limity i ograniczenia'
+        TabOrder = 0
+        object ButtonKSeFLContext: TButton
+          Left = 8
+          Top = 24
+          Width = 246
+          Height = 25
+          Caption = 'Pobranie limit'#243'w dla bie'#380#261'cego kontekstu'
+          TabOrder = 0
+          OnClick = ButtonKSeFLContextClick
+        end
+        object ButtonKSeFLSubject: TButton
+          Left = 8
+          Top = 57
+          Width = 247
+          Height = 25
+          Caption = 'Pobranie limit'#243'w dla bie'#380#261'cego podmiotu'
+          TabOrder = 1
+          OnClick = ButtonKSeFLSubjectClick
+        end
+        object ButtonKSeFLRate: TButton
+          Left = 8
+          Top = 90
+          Width = 276
+          Height = 25
+          Caption = 'Pobranie aktualnie obowi'#261'zuj'#261'cych limit'#243'w API'
+          TabOrder = 2
+          OnClick = ButtonKSeFLRateClick
+        end
+        object ButtonKSeFLTokens: TButton
+          Left = 8
+          Top = 123
+          Width = 212
+          Height = 25
+          Caption = 'Pobranie danych o limicie token'#243'w'
+          TabOrder = 3
+          OnClick = ButtonKSeFLTokensClick
+        end
+        object ButtonKSeFLCerts: TButton
+          Left = 8
+          Top = 156
+          Width = 239
+          Height = 25
+          Caption = 'Pobranie danych o limitach certyfikat'#243'w'
+          TabOrder = 4
+          OnClick = ButtonKSeFLCertsClick
+        end
+      end
+    end
   end
   object OpenDialog1: TOpenDialog
     Left = 300

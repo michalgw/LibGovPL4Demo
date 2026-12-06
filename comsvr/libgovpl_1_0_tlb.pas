@@ -1,6 +1,6 @@
 Unit LibGovPL_1_0_TLB;
 
-//  Imported LibGovPL on 2026-11-25 20:36:58 from D:\lazarus-projekty\libgovpl4\comsvr\libgovpl4com.tlb
+//  Imported LibGovPL on 2026-12-06 16:58:24 from D:\lazarus-projekty\libgovpl4\comsvr\libgovpl4com.tlb
 
 {$mode delphi}{$H+}
 
@@ -4169,6 +4169,8 @@ Type
    function TokensStatusRev2(ReferenceNumber:WideString;AccessToken:WideString = ''): IDispatch;safecall;
     // TokensRevoke :  
    procedure TokensRevoke(ReferenceNumber:WideString;AccessToken:WideString = '');safecall;
+    // TokensLimits :  
+   function TokensLimits(AccessToken:WideString = ''): IDispatch;safecall;
     // TokensApprove :  
    procedure TokensApprove(ReferenceNumber:WideString;AccessToken:WideString = '');safecall;
     // TestdataSubject :  
@@ -4238,7 +4240,7 @@ Type
     // CertificatesLimits :  
    function CertificatesLimits(AccessToken:WideString = ''): IDispatch;safecall;
     // CertificatesEnrollmentsData :  
-   function CertificatesEnrollmentsData(AccessToken:WideString = ''): IDispatch;safecall;
+   function CertificatesEnrollmentsData(ContextIdentifierType:OleVariant;ContextIdentifierValue:WideString = '';AccessToken:WideString = ''): IDispatch;safecall;
     // CertificatesEnrollments :  
    function CertificatesEnrollments(Request:IDispatch;AccessToken:WideString = ''): IDispatch;safecall;
     // CertificatesEnrollmentsStatus :  
@@ -4275,6 +4277,18 @@ Type
    function CollectiveIdentifiersInvoices(CollectiveIdentifierNumber:WideString;ContinuationToken:WideString = '';PageSize:Integer = 0;AccessToken:WideString = ''): IDispatch;safecall;
     // CollectiveIdentifiersKsef :  
    function CollectiveIdentifiersKsef(KsefNumber:WideString;ContinuationToken:WideString = '';PageSize:Integer = 0;AccessToken:WideString = ''): IDispatch;safecall;
+    // InternalIdsCreate :  
+   procedure InternalIdsCreate(Request:IDispatch;AccessToken:WideString = '');safecall;
+    // InternalIdsCreate2 :  
+   procedure InternalIdsCreate2(Id:WideString;Name:WideString;AccessToken:WideString = '');safecall;
+    // InternalIdsUpdate :  
+   procedure InternalIdsUpdate(Id:WideString;Request:IDispatch;AccessToken:WideString = '');safecall;
+    // InternalIdsUpdate2 :  
+   procedure InternalIdsUpdate2(Id:WideString;Name:WideString;AccessToken:WideString = '');safecall;
+    // InternalIdsQuery :  
+   function InternalIdsQuery(Request:IDispatch;ContinuationToken:WideString = '';PageSize:Integer = 0;AccessToken:WideString = ''): IDispatch;safecall;
+    // InternalIdsQuery2 :  
+   function InternalIdsQuery2(Id:WideString = '';Name:WideString = '';ContinuationToken:WideString = '';PageSize:Integer = 0;AccessToken:WideString = ''): IDispatch;safecall;
     // RSAPublicKeyClass : Klasa sterownika szyfrowania RSA 
    property RSAPublicKeyClass: WideString read Get_RSAPublicKeyClass write Set_RSAPublicKeyClass;
     // Base64EncoderClass : Klasa enkodera Base64 
@@ -4522,6 +4536,8 @@ Type
    function TokensStatusRev2(ReferenceNumber:WideString;AccessToken:WideString): IDispatch;dispid 38163;
     // TokensRevoke :  
    procedure TokensRevoke(ReferenceNumber:WideString;AccessToken:WideString);dispid 38099;
+    // TokensLimits :  
+   function TokensLimits(AccessToken:WideString): IDispatch;dispid 38165;
     // TokensApprove :  
    procedure TokensApprove(ReferenceNumber:WideString;AccessToken:WideString);dispid 38164;
     // TestdataSubject :  
@@ -4591,7 +4607,7 @@ Type
     // CertificatesLimits :  
    function CertificatesLimits(AccessToken:WideString): IDispatch;dispid 38131;
     // CertificatesEnrollmentsData :  
-   function CertificatesEnrollmentsData(AccessToken:WideString): IDispatch;dispid 38132;
+   function CertificatesEnrollmentsData(ContextIdentifierType:OleVariant;ContextIdentifierValue:WideString;AccessToken:WideString): IDispatch;dispid 38132;
     // CertificatesEnrollments :  
    function CertificatesEnrollments(Request:IDispatch;AccessToken:WideString): IDispatch;dispid 38133;
     // CertificatesEnrollmentsStatus :  
@@ -4628,6 +4644,18 @@ Type
    function CollectiveIdentifiersInvoices(CollectiveIdentifierNumber:WideString;ContinuationToken:WideString;PageSize:Integer;AccessToken:WideString): IDispatch;dispid 38154;
     // CollectiveIdentifiersKsef :  
    function CollectiveIdentifiersKsef(KsefNumber:WideString;ContinuationToken:WideString;PageSize:Integer;AccessToken:WideString): IDispatch;dispid 38155;
+    // InternalIdsCreate :  
+   procedure InternalIdsCreate(Request:IDispatch;AccessToken:WideString);dispid 38166;
+    // InternalIdsCreate2 :  
+   procedure InternalIdsCreate2(Id:WideString;Name:WideString;AccessToken:WideString);dispid 38167;
+    // InternalIdsUpdate :  
+   procedure InternalIdsUpdate(Id:WideString;Request:IDispatch;AccessToken:WideString);dispid 38168;
+    // InternalIdsUpdate2 :  
+   procedure InternalIdsUpdate2(Id:WideString;Name:WideString;AccessToken:WideString);dispid 38169;
+    // InternalIdsQuery :  
+   function InternalIdsQuery(Request:IDispatch;ContinuationToken:WideString;PageSize:Integer;AccessToken:WideString): IDispatch;dispid 38170;
+    // InternalIdsQuery2 :  
+   function InternalIdsQuery2(Id:WideString;Name:WideString;ContinuationToken:WideString;PageSize:Integer;AccessToken:WideString): IDispatch;dispid 38171;
     // LastError : Informacja o ostatnim bledzie (typ IlgcErrorInfo) 
    property LastError: IDispatch  readonly dispid 1003;
     // RSAPublicKeyClass : Klasa sterownika szyfrowania RSA 
@@ -4843,6 +4871,12 @@ Type
    function IsKsefNumberValid(AKsefNumber:WideString): WordBool;safecall;
     // LoadInvoiceMetadataFromStream :  
    function LoadInvoiceMetadataFromStream(AStream:OleVariant): IDispatch;safecall;
+    // ComputeInternalIdChecksum :  
+   function ComputeInternalIdChecksum(InternalId:WideString): Integer;safecall;
+    // IsInternalIdValid :  
+   function IsInternalIdValid(InternalId:WideString): WordBool;safecall;
+    // CreateInternalId :  
+   function CreateInternalId(Nip:WideString;UnitNumber:WideString): WideString;safecall;
   end;
 
 
@@ -4872,6 +4906,12 @@ Type
    function IsKsefNumberValid(AKsefNumber:WideString): WordBool;dispid 43001;
     // LoadInvoiceMetadataFromStream :  
    function LoadInvoiceMetadataFromStream(AStream:OleVariant): IDispatch;dispid 43002;
+    // ComputeInternalIdChecksum :  
+   function ComputeInternalIdChecksum(InternalId:WideString): Integer;dispid 43003;
+    // IsInternalIdValid :  
+   function IsInternalIdValid(InternalId:WideString): WordBool;dispid 43004;
+    // CreateInternalId :  
+   function CreateInternalId(Nip:WideString;UnitNumber:WideString): WideString;dispid 43005;
     // LastError : Informacja o ostatnim bledzie (typ IlgcErrorInfo) 
    property LastError: IDispatch  readonly dispid 1003;
   end;

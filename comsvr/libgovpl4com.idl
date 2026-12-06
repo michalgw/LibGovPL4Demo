@@ -3868,6 +3868,12 @@ library LibGovPL
     ///
     ///
     ///
+    [id(38165)]
+    HRESULT _stdcall TokensLimits([in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
+
+    ///
+    ///
+    ///
     [id(38164)]
     HRESULT _stdcall TokensApprove([in] BSTR ReferenceNumber, [in, defaultvalue("")] BSTR AccessToken);
 
@@ -4074,7 +4080,7 @@ library LibGovPL
     ///
     ///
     [id(38132)]
-    HRESULT _stdcall CertificatesEnrollmentsData([in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
+    HRESULT _stdcall CertificatesEnrollmentsData([in, defaultvalue(0)] VARIANT ContextIdentifierType, [in, defaultvalue("")] BSTR ContextIdentifierValue, [in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
 
     ///
     ///
@@ -4191,6 +4197,44 @@ library LibGovPL
     HRESULT _stdcall CollectiveIdentifiersKsef([in] BSTR KsefNumber, [in, defaultvalue("")] BSTR ContinuationToken, 
       [in, defaultvalue(0)] long PageSize, [in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
 
+    ///
+    ///
+    ///
+    [id(38166)]
+    HRESULT _stdcall InternalIdsCreate([in] IDispatch* Request, [in, defaultvalue("")] BSTR AccessToken);
+
+    ///
+    ///
+    ///
+    [id(38167)]
+    HRESULT _stdcall InternalIdsCreate2([in] BSTR Id, [in] BSTR Name, [in, defaultvalue("")] BSTR AccessToken);
+
+    ///
+    ///
+    ///
+    [id(38168)]
+    HRESULT _stdcall InternalIdsUpdate([in] BSTR Id, [in] IDispatch* Request, [in, defaultvalue("")] BSTR AccessToken);
+
+    ///
+    ///
+    ///
+    [id(38169)]
+    HRESULT _stdcall InternalIdsUpdate2([in] BSTR Id, [in] BSTR Name, [in, defaultvalue("")] BSTR AccessToken);
+
+    ///
+    ///
+    ///
+    [id(38170)]
+    HRESULT _stdcall InternalIdsQuery([in] IDispatch* Request, [in, defaultvalue("")] BSTR ContinuationToken, 
+      [in, defaultvalue(0)] long PageSize, [in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
+
+    ///
+    ///
+    ///
+    [id(38171)]
+    HRESULT _stdcall InternalIdsQuery2([in, defaultvalue("")] BSTR Id, [in, defaultvalue("")] BSTR Name, [in, defaultvalue("")] BSTR ContinuationToken, 
+      [in, defaultvalue(0)] long PageSize, [in, defaultvalue("")] BSTR AccessToken, [out, retval] IDispatch** Response);
+
   };
 
   ///
@@ -4297,6 +4341,15 @@ library LibGovPL
 
     [id(43002)]
     HRESULT _stdcall LoadInvoiceMetadataFromStream([in] VARIANT AStream, [out, retval] IDispatch** Metadata);
+
+    [id(43003)]
+    HRESULT _stdcall ComputeInternalIdChecksum([in] BSTR InternalId, [out, retval] long* Value);
+
+    [id(43004)]
+    HRESULT _stdcall IsInternalIdValid([in] BSTR InternalId, [out, retval] VARIANT_BOOL* Value);
+
+    [id(43005)]
+    HRESULT _stdcall CreateInternalId([in] BSTR Nip, [in] BSTR UnitNumber, [out, retval] BSTR* Value);
   }
 
   ///
