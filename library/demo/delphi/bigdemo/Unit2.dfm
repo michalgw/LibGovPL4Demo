@@ -7,18 +7,18 @@ object Form2: TForm2
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
-  Font.Height = -13
+  Font.Height = -10
   Font.Name = 'MS Sans Serif'
   Font.Style = []
   OldCreateOrder = False
   Position = poOwnerFormCenter
-  PixelsPerInch = 120
-  TextHeight = 16
+  PixelsPerInch = 96
+  TextHeight = 13
   object TreeView1: TTreeView
     Left = 0
     Top = 0
-    Width = 842
-    Height = 544
+    Width = 844
+    Height = 550
     Align = alClient
     Indent = 22
     TabOrder = 0

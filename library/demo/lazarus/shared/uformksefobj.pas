@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, ComCtrls, Menus,
-  LibGovPl4KSeFObj, LibGovPl4KSeFObj2;
+  {$IFDEF LGP_KSEF1CLIENT}LibGovPl4KSeFObj,{$ENDIF} LibGovPl4KSeFObj2;
 
 type
 
@@ -90,10 +90,12 @@ begin
         O := GetObjectProp(AObj, Prop);
         if O = nil then
           S := S + ' (NIL)'
+        {$IFDEF LGP_KSEF1CLIENT}
         else if O is TKSeFArray then
           S := S + ' (Count: ' + IntToStr(TKSeFArray(O).Count) + ')'
+        {$ENDIF}
         else if O is TKSeF2Array then
-          S := S + ' (Count: ' + IntToStr(TKSeFArray(O).Count) + ')';
+          S := S + ' (Count: ' + IntToStr(TKSeF2Array(O).Count) + ')';
       end;
       tkDynArray: begin
         {if GetTypeData(Prop^.PropType)^.ElType2^.Kind in [tkSString, tkAString, tkUString] then
@@ -112,18 +114,23 @@ begin
     NodeProp := TreeView1.Items.AddChild(NodeObj, S);
     if (Prop^.PropType^.Kind = tkClass) and Assigned(O) then
     begin
+      {$IFDEF LGP_KSEF1CLIENT}
       if (O is TKSeFArray) then
       begin
         for J := 0 to TKSeFArray(O).Count - 1 do
           AddObject(TKSeFArray(O).Items[J], NodeProp);
       end
-      else if (O is TKSeF2Array) then
+      else
+      {$ENDIF}
+      if (O is TKSeF2Array) then
       begin
         for J := 0 to TKSeF2Array(O).Count - 1 do
           AddObject(TKSeF2Array(O).Items[J], NodeProp);
       end
+      {$IFDEF LGP_KSEF1CLIENT}
       else if (O is TKSeFObject) then
         AddObject(TKSeFObject(O), NodeProp)
+      {$ENDIF}
       else if (O is TKSeF2Object) then
         AddObject(TKSeF2Object(O), NodeProp)
     end;

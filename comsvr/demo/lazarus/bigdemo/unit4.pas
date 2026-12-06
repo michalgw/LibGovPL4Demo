@@ -86,7 +86,6 @@ type
     procedure DebugStr(AValue: String);
     procedure DebugVar(AValue: Variant);
     procedure ObjAdd(AObj: Variant);
-    function GetKSeF: Variant;
 
     function Compile: Boolean;
     function Execute: Boolean;
@@ -153,11 +152,6 @@ var
 begin
   if VarIsType(AObj, [varDispatch, varUnknown]) and Supports(AObj, IlgcObject, I) then
     Form1.ObjAdd(I);
-end;
-
-function TForm4.GetKSeF: Variant;
-begin
-  Result := Form1.KSeF;
 end;
 
 function TForm4.Compile: Boolean;
@@ -350,7 +344,6 @@ begin
   Sender.AddMethod(Self, @TForm4.DebugStr, 'procedure DebugStr(S: String)');
   Sender.AddMethod(Self, @TForm4.DebugVar, 'procedure DebugVar(V: Variant)');
   Sender.AddMethod(Self, @TForm4.ObjAdd, 'procedure ObjAdd(AObj: Variant)');
-  Sender.AddMethod(Self, @TForm4.GetKSeF, 'function GetKSeF: Variant');
   //Sender.AddRegisteredVariable('Self', 'TForm');
   //Sender.AddRegisteredVariable('Application', 'TApplication');
 end;

@@ -4,7 +4,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ComCtrls, LibGovPl4KSeFObj;
+  Dialogs, ComCtrls;
 
 type
   TForm2 = class(TForm)
@@ -13,13 +13,13 @@ type
     { Private declarations }
   public
     { Public declarations }
-    procedure AddObject(AObj: TKSeFObject; AParentNode: TTreeNode);
+    procedure AddObject(AObj: TObject; AParentNode: TTreeNode);
   end;
 
 var
   Form2: TForm2;
 
-procedure ShowObject(AObj: TKSeFObject);
+procedure ShowObject(AObj: TObject);
 
 implementation
 
@@ -28,7 +28,7 @@ uses
 
 {$R *.dfm}
 
-procedure ShowObject(AObj: TKSeFObject);
+procedure ShowObject(AObj: TObject);
 var
   F: TForm2;
 begin
@@ -39,7 +39,7 @@ begin
   F.Free;
 end;
 
-procedure TForm2.AddObject(AObj: TKSeFObject; AParentNode: TTreeNode);
+procedure TForm2.AddObject(AObj: TObject; AParentNode: TTreeNode);
 var
   PropList: PPropList;
   PropCnt: Integer;
@@ -74,20 +74,20 @@ begin
         O := GetObjectProp(AObj, Prop);
         if O = nil then
           S := S + ' (NIL)'
-        else if O is TKSeFArray then
-          S := S + ' (Count: ' + IntToStr(TKSeFArray(O).Count) + ')';
+        //else if O is TKSeFArray then
+        //  S := S + ' (Count: ' + IntToStr(TKSeFArray(O).Count) + ')';
       end;
     end;
     NodeProp := TreeView1.Items.AddChild(NodeObj, S);
     if (Prop^.PropType^.Kind = tkClass) and Assigned(O) then
     begin
-      if (O is TKSeFArray) then
+      {if (O is TKSeFArray) then
       begin
         for J := 0 to TKSeFArray(O).Count - 1 do
           AddObject(TKSeFArray(O).Items[J], NodeProp);
       end
       else if (O is TKSeFObject) then
-        AddObject(TKSeFObject(O), NodeProp)
+        AddObject(TKSeFObject(O), NodeProp)}
     end;
   end;
   Freemem(PropList);

@@ -6,7 +6,7 @@ object Form4: TForm4
   Caption = 'Skrypt'
   ClientHeight = 390
   ClientWidth = 505
-  LCLVersion = '3.7.0.0'
+  LCLVersion = '4.9.0.0'
   object StatusBar: TStatusBar
     Left = 0
     Height = 23
@@ -550,6 +550,10 @@ object Form4: TForm4
       object SynGutterMarks1: TSynGutterMarks
         Width = 24
         MouseActions = <>
+        MaxExtraMarksColums = 0
+        Options = [sgmoDeDuplicateMarksOnOverflow]
+        MarkupInfo.Background = clBtnFace
+        MarkupInfo.Foreground = clNone
       end
       object SynGutterLineNumber1: TSynGutterLineNumber
         Width = 17
@@ -566,6 +570,9 @@ object Form4: TForm4
         MouseActions = <>
         ModifiedColor = 59900
         SavedColor = clGreen
+        MarkupInfo.Background = clNone
+        MarkupInfo.Foreground = clGreen
+        MarkupInfo.FrameColor = 59900
       end
       object SynGutterSeparator1: TSynGutterSeparator
         Width = 2
