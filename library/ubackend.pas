@@ -105,7 +105,10 @@ var
 implementation
 
 uses
-  uException, uKSeFObj, DateUtils, FileInfo, lgUtils, uKSeF2Obj
+  uException, DateUtils, FileInfo, lgUtils, uKSeF2Obj
+  {$IFDEF LGP_KSEF1CLIENT}
+  , uKSeFObj
+  {$ENDIF}
   {$IFDEF LGP_ENABLE_LIBXML2}
   , xml2dyn, lgLibXML2
   {$ENDIF}
@@ -227,7 +230,9 @@ begin
   {$IFDEF WINDOWS}
   CoInitialize(nil);
   {$ENDIF}
+  {$IFDEF LGP_KSEF1CLIENT}
   lgpInitKSeFClasses;
+  {$ENDIF}
   lgpInitKSeF2Classes;
   {$IFDEF LGP_DEBUG_OBJ}
   lgpDbgObjectListInit;
@@ -240,7 +245,10 @@ begin
   //{$if declared(UseHeapTrace)}
   //DumpHeap;
   //{$endif}
+  {$IFDEF LGP_KSEF1CLIENT}
   lgpFreeKSeFClasses;
+  {$ENDIF}
+  lgpFreeKSeF2Classes;
   {$IFDEF LGP_ENABLE_LIBXML2}
   lgLibXml2Done;
   {$ENDIF}

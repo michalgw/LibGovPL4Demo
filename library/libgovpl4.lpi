@@ -485,7 +485,7 @@
 -dLGP_ENABLE_OPENSSL
 -dLGP_ENABLE_FPCTLS
 -dLGP_ENABLE_CLP"/>
-      <OtherDefines Count="13">
+      <OtherDefines Count="14">
         <Define0 Value="LGP_ENABLE_WINCNG"/>
         <Define1 Value="LGP_ENABLE_DCPCRYPT"/>
         <Define2 Value="LGP_ENABLE_FPC"/>
@@ -499,6 +499,7 @@
         <Define10 Value="LGP_ENABLE_OPENSSL"/>
         <Define11 Value="LGP_ENABLE_FPCTLS"/>
         <Define12 Value="LGP_ENABLE_CLP"/>
+        <Define13 Value="LGP_KSEF1CLIENT"/>
       </OtherDefines>
     </Other>
   </CompilerOptions>

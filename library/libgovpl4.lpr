@@ -11,8 +11,11 @@ library libgovpl4;
 {$mode objfpc}{$H+}
 
 uses
-  LazUTF8, Classes, uBackend, uException, uObject, uStream, uTypes, uXAdES, uKSeF,
-  uKSeFObj, uJPK, uEDeklar, uWSTEDG, uXML, uVies, uKSeF2, uKSeF2Obj
+  LazUTF8, Classes, uBackend, uException, uObject, uStream, uTypes, uXAdES,
+{$IFDEF LGP_KSEF1CLIENT}
+  uKSeF, uKSeFObj,
+{$ENDIF}
+  uJPK, uEDeklar, uWSTEDG, uXML, uVies, uKSeF2, uKSeF2Obj
   { you can add units after this }
 {$IFDEF LGP_LEGACY}
   , uLegacy
@@ -313,6 +316,7 @@ exports
   lgpJPK_RequestUPOStream,
 
   // KSeF
+  {$IFDEF LGP_KSEF1CLIENT}
   lgpKSeF_Create,
   lgpKSeF_GetBase64EncoderClass,
   lgpKSeF_SetBase64EncoderClass,
@@ -406,6 +410,7 @@ exports
 
   // KSeF Obj
   lgpKSeF_CreateKSeFClass,
+  {$ENDIF}
 
   // VIES
   lgpViesService_CheckVatNumber,

@@ -395,6 +395,7 @@ function lgpJPK_RequestUPO(AJPKObj: LGP_OBJECT; ARefNo: LGP_PCHAR; AGateType: LG
 function lgpJPK_RequestUPOStream(AJPKObj: LGP_OBJECT; ARefNo: LGP_PCHAR; AGateType: LGP_INT32; var AStatus: LGP_INT32; var AStatusDesc, ADetails, ATimeStamp: LGP_OBJECT; AUPO: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 
 // KSeF
+{$IFDEF LGP_KSEF1CLIENT}
 function lgpKSeF_Create(var AKSeFObj: LGP_OBJECT): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF_GetBase64EncoderClass(AKSeFObject: LGP_OBJECT; var AClassName: LGP_PSSTRING): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
 function lgpKSeF_SetBase64EncoderClass(AKSeFObject: LGP_OBJECT; AClassName: LGP_PCHAR): LGP_EXCEPTION; stdcall; external LGP_LIBNAME;
@@ -488,6 +489,7 @@ function lgpKSeF_BatchSend(AKSeFObject: LGP_OBJECT; APartStream: LGP_OBJECT; AIn
 
 // KSeF Obj
 function lgpKSeF_CreateKSeFClass(AClassName: LGP_PCHAR): LGP_OBJECT; stdcall; external LGP_LIBNAME;
+{$ENDIF}
 
 // VIES
 function lgpViesService_CheckVatNumber(ACountryCode, AVatNumber,
@@ -1047,6 +1049,7 @@ var
   lgpJPK_RequestUPOStream: function(AJPKObj: LGP_OBJECT; ARefNo: LGP_PCHAR; AGateType: LGP_INT32; var AStatus: LGP_INT32; var AStatusDesc, ADetails, ATimeStamp: LGP_OBJECT; AUPO: LGP_OBJECT): LGP_EXCEPTION; stdcall;
 
   // KSeF
+  {$IFDEF LGP_KSEF1CLIENT}
   lgpKSeF_Create: function(var AKSeFObj: LGP_OBJECT): LGP_EXCEPTION; stdcall;
   lgpKSeF_GetBase64EncoderClass: function(AKSeFObject: LGP_OBJECT; var AClassName: LGP_PSSTRING): LGP_EXCEPTION; stdcall;
   lgpKSeF_SetBase64EncoderClass: function(AKSeFObject: LGP_OBJECT; AClassName: LGP_PCHAR): LGP_EXCEPTION; stdcall;
@@ -1140,6 +1143,7 @@ var
 
   // KSeF Obj
   lgpKSeF_CreateKSeFClass: function(AClassName: LGP_PCHAR): LGP_OBJECT; stdcall;
+  {$ENDIF}
 
   // VIES
   lgpViesService_CheckVatNumber: function(ACountryCode, AVatNumber,
@@ -1726,6 +1730,7 @@ begin
     @lgpJPK_RequestUPOStream := GetProcAddress(LibGovPl4Handle, 'lgpJPK_RequestUPOStream');
 
     // KSeF
+    {$IFDEF LGP_KSEF1CLIENT}
     @lgpKSeF_Create := GetProcAddress(LibGovPl4Handle, 'lgpKSeF_Create');
     @lgpKSeF_GetBase64EncoderClass := GetProcAddress(LibGovPl4Handle, 'lgpKSeF_GetBase64EncoderClass');
     @lgpKSeF_SetBase64EncoderClass := GetProcAddress(LibGovPl4Handle, 'lgpKSeF_SetBase64EncoderClass');
@@ -1819,6 +1824,7 @@ begin
 
     // KSeF Obj
     @lgpKSeF_CreateKSeFClass := GetProcAddress(LibGovPl4Handle, 'lgpKSeF_CreateKSeFClass');
+    {$ENDIF}
 
     //VIES
     @lgpViesService_CheckVatNumber := GetProcAddress(LibGovPl4Handle, 'lgpViesService_CheckVatNumber');
