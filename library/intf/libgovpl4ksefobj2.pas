@@ -4692,6 +4692,11 @@ end;
 function TKSeF2Array.Add(AObject: TKSeF2Object): Integer;
 begin
   lgoCheckResult(lgpListObject_Add(ExtObject, AObject.ExtObject, Result));
+  if Result >= FList.Count then
+  begin
+    FList.Count := Result + 1;
+    FList[Result] := AObject;
+  end;
 end;
 
 procedure TKSeF2Array.Delete(AIndex: Integer);

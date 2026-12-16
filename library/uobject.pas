@@ -787,7 +787,7 @@ begin
     else if Supports(Obj, IKSeFArray_GUID) then
     //  (Obj as IKSeFArray).IntfRemove(TKSeFObject(Obj))
     else if Supports(Obj, IKSeF2Array_GUID) then
-      AIndex := (Obj as IKSeF2Array).Add(TKSeF2Object(Obj))
+      AIndex := (Obj as IKSeF2Array).Add(TKSeF2Object(AItem))
     else
       raise EInvalidCast.Create('Invalid typecast');
   except
