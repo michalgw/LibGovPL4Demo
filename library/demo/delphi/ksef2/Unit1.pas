@@ -2329,14 +2329,14 @@ begin
   Debug('Utworzenie podmiotu', True);
   try
     try
-      Request := TKSeF2SubjectCreateRequest.Create(nil);
+      Request := TKSeF2SubjectCreateRequest.Create(nil, '');
       Request.SubjectNip := EditKSeFDTUPSubjectNip.Text;
       if ComboBoxKSeFDTUPSubjectType.ItemIndex >= 0 then
         Request.SubjectType := TKSeF2SubjectType(ComboBoxKSeFDTUPSubjectType.ItemIndex);
       for I := 1 to StringGridDTUPSubunits.RowCount - 1 do
         if (StringGridDTUPSubunits.Cells[0, I] <> '') or (StringGridDTUPSubunits.Cells[1, I] <> '') then
         begin
-          Subunit := TKSeF2Subunit.Create(nil);
+          Subunit := TKSeF2Subunit.Create(nil, '');
           Subunit.SubjectNip := StringGridDTUPSubunits.Cells[0, I];
           Subunit.Description := StringGridDTUPSubunits.Cells[1, I];
           Request.Subunits.Add(Subunit);
@@ -2375,7 +2375,7 @@ begin
   Request := nil;
   Debug('Utworzenie osoby fizycznej', True);
   try
-    Request := TKSeF2PersonCreateRequest.Create(nil);
+    Request := TKSeF2PersonCreateRequest.Create(nil, '');
     Request.Nip := EditKSeFDTUONip.Text;
     Request.Pesel := EditKSeFDTUOPesel.Text;
     Request.Description := EditKSeFDTUODescription.Text;
@@ -2530,13 +2530,13 @@ var
   I: Integer;
 begin
   Debug('Generowanie identyfikatora zbiorczego', True);
-  Request := TKSeF2GenerateCollectiveIdentifierRequest.Create(nil);
+  Request := TKSeF2GenerateCollectiveIdentifierRequest.Create(nil, '');
   with StringGridKSeFColId do
   begin
     for I := 1 to RowCount - 1 do
       if Cells[0, I] <> '' then
       begin
-        Invoice := TKSeF2CollectiveIdentifierInvoice.Create(nil);
+        Invoice := TKSeF2CollectiveIdentifierInvoice.Create(nil, '');
         Invoice.KsefNumber := Cells[0, I];
         if (Cells[1, I] <> '') and (Cells[2, I] <> '') then
         begin
@@ -2579,7 +2579,7 @@ var
   Response: TKSeF2CollectiveIdentifiersQueryResponse;
 begin
   Debug('Generowanie identyfikatora zbiorczego', True);
-  Request := TKSeF2CollectiveIdentifiersQueryRequest.Create(nil);
+  Request := TKSeF2CollectiveIdentifiersQueryRequest.Create(nil, '');
   Request.DateCreatedFrom := DateTimePickerColIdOd.DateTime;
   Request.DateCreatedTo := DateTimePickerColIdDo.DateTime;
   Request.CollectiveIdentifierNumber := EditColIdQNr.Text;
